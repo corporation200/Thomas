@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{> head}}
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="min-h-screen grid lg:grid-cols-2 bg-noir-profond">
+<section class="relative hidden lg:flex flex-col justify-end p-section-sm overflow-hidden bg-ink text-snow" data-glow>
+  <img src="/images/hero.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50 animate-kenburns">
+  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent"></div>
+  <div class="light-streak top-[30%] left-0 w-[70%]"></div>
+  <div class="light-streak top-[65%] left-[20%] w-[50%]" style="animation-delay:2s"></div>
+  <div class="relative flex flex-col gap-gutter-md max-w-lg">
+    <span class="eyebrow text-[#ff6b6b]">Administration</span>
+    <p class="font-headline text-display-md" data-split>Pilotez votre showroom en un clin d'œil.</p>
+    <p class="text-body-lg text-snow/70">Véhicules, commandes, paiements, discussions clients et contenus du site — tout au même endroit.</p>
+  </div>
+</section>
+
+<main class="flex items-center justify-center p-gutter-lg relative">
+  <button type="button" data-theme-toggle class="btn-icon absolute top-gutter-lg right-gutter-lg" aria-label="Changer de thème"><span class="material-symbols-outlined transition-transform duration-700" data-theme-icon aria-hidden="true">dark_mode</span></button>
+  <div class="w-full max-w-md card p-gutter-xl flex flex-col gap-gutter-lg animate-fade-up" id="box">
+    <div class="flex flex-col items-center gap-gutter-md text-center">
+      <span class="relative">
+        <img src="/assets/logo-square.jpg" alt="THOMAS MOBILITY" class="w-20 h-20 object-cover rounded-2xl border border-outline-variant shadow-lift">
+        <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-snow inline-flex items-center justify-center ring-4 ring-surface-container"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span></span>
+      </span>
+      <div>
+        <h1 class="font-headline text-headline-sm text-on-surface">Espace administrateur</h1>
+        <p class="text-body-md text-on-surface-variant">Connectez-vous pour gérer le site.</p>
+      </div>
+    </div>
+    <form id="login" class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-1.5">
+        <span class="field-label">Mot de passe</span>
+        <span class="relative">
+          <input name="password" id="pw" type="password" required autocomplete="current-password" autofocus class="field pr-12">
+          <button type="button" id="eye" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface" aria-label="Afficher le mot de passe"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+        </span>
+      </label>
+      <button type="submit" id="submit" class="btn-primary w-full py-3.5">Se connecter<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+      <p id="error" class="hidden text-body-md text-error flex items-center gap-2" role="alert"></p>
+    </form>
+    <a href="/" class="text-label-sm text-on-surface-variant hover:text-on-surface text-center inline-flex items-center justify-center gap-1"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>Retour au site</a>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script>
+const pw = document.getElementById('pw');
+document.getElementById('eye').onclick = (e) => {
+  const show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+  e.currentTarget.querySelector('span').textContent = show ? 'visibility_off' : 'visibility';
+};
+document.getElementById('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('error'); const btn = document.getElementById('submit');
+  err.classList.add('hidden'); btn.disabled = true;
+  const label = btn.innerHTML; btn.innerHTML = '<span class="material-symbols-outlined animate-spin" aria-hidden="true">progress_activity</span>Connexion…';
+  const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value }) }).catch(() => null);
+  if (res && res.ok) {
+    document.getElementById('box').animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.96)', opacity: 0 }], { duration: 300, fill: 'forwards' });
+    return setTimeout(() => { location.href = '/admin'; }, 280);
+  }
+  const body = res ? await res.json().catch(() => ({})) : {};
+  err.textContent = body.error || 'Connexion impossible.';
+  err.classList.remove('hidden');
+  btn.disabled = false; btn.innerHTML = label;
+  document.getElementById('box').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], { duration: 400 });
+});
+</script>
+</body>
+</html>

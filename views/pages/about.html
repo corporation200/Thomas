@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1">
+  <!-- Bannière -->
+  <section class="relative overflow-hidden bg-ink text-snow -mt-20 pt-20" data-glow>
+    <img src="/images/showroom.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40 animate-kenburns">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30"></div>
+    <div class="light-streak top-[40%] left-0 w-[55%]"></div>
+    <div class="bg-glow absolute inset-0 pointer-events-none"></div>
+    <div class="relative container-x py-section flex flex-col gap-gutter-lg max-w-4xl">
+      <span class="eyebrow text-[#ff6b6b]" data-reveal="up">{{t.about.eyebrow}}</span>
+      <h1 class="font-headline text-display-md-mobile lg:text-display-lg" style="text-wrap:balance" data-split>{{t.about.title}}</h1>
+    </div>
+  </section>
+
+  <!-- Histoire -->
+  <section class="container-x py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="lg:col-span-6 flex flex-col gap-gutter-md text-body-lg text-on-surface-variant" data-reveal="left">
+<!--lang:fr-->
+      <p>Bienvenue sur notre plateforme dédiée à la vente de véhicules neufs et d'occasion à destination d'une clientèle internationale.</p>
+      <p>Nous mettons à votre disposition un large choix de véhicules : voitures sans permis, automobiles classiques, véhicules utilitaires, motos, scooters et vélos électriques, issus de nombreuses marques reconnues.</p>
+      <p>Notre ambition est de vous offrir une expérience d'achat simple, transparente et sécurisée, grâce à un accompagnement personnalisé, des solutions de paiement adaptées et des possibilités de livraison selon votre destination.</p>
+      <p>De la sélection de votre véhicule à la finalisation de votre commande, notre équipe reste à votre écoute pour vous conseiller et vous accompagner à chaque étape.</p>
+      <p class="text-on-surface font-semibold border-l-4 border-rouge-vif pl-gutter-md">Professionnalisme, transparence, confiance et satisfaction client sont au cœur de nos engagements. Plus qu'un véhicule, nous vous accompagnons dans votre projet de mobilité.</p>
+<!--/lang-->
+<!--lang:en-->
+      <p>Welcome to our platform dedicated to selling new and used vehicles to customers in France and around the world.</p>
+      <p>We offer a wide choice of vehicles: licence-free cars, regular cars, vans, motorbikes, scooters and e-bikes from many well-known brands.</p>
+      <p>Our goal is to give you a simple, transparent and secure buying experience, with personal support, flexible payment options and delivery to your destination.</p>
+      <p>From choosing your vehicle to completing your order, our team is here to advise and support you at every step.</p>
+      <p class="text-on-surface font-semibold border-l-4 border-rouge-vif pl-gutter-md">Professionalism, transparency, trust and customer satisfaction are at the heart of what we do. More than a vehicle, we support your mobility project.</p>
+<!--/lang-->
+      <div class="flex flex-wrap gap-gutter-md pt-2">
+        <a href="/vehicules" class="btn-primary">{{t.about.cta1}}<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+        <a href="/contact" class="btn-secondary">{{t.about.cta2}}</a>
+      </div>
+    </div>
+    <div class="lg:col-span-6 relative" data-reveal="right">
+      <div class="rounded-lg overflow-hidden border border-outline-variant aspect-[4/3] group shadow-lift" data-tilt>
+        <img src="/images/hero.jpg" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110">
+      </div>
+      <div class="absolute -bottom-6 -left-4 sm:-left-8 glass rounded-lg p-gutter-md flex items-center gap-3 animate-float shadow-lift">
+        <span class="w-11 h-11 rounded-full bg-primary text-snow inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">public</span></span>
+        <div><p class="text-title-md text-on-surface">France &amp; International</p><p class="text-label-sm text-on-surface-variant">{{t.about.stat3}} 7j/7</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section class="bg-surface-container-low border-y border-outline-variant py-section">
+    <div class="container-x grid grid-cols-1 md:grid-cols-3 gap-gutter-lg" data-stagger>
+      <div class="card card-hover p-gutter-xl" data-reveal="up" data-glow>
+        <span class="w-14 h-14 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">public</span></span>
+        <h2 class="font-headline text-headline-sm text-on-surface mt-gutter-md">{{t.about.v1t}}</h2>
+        <p class="text-body-md text-on-surface-variant mt-2">{{t.about.v1d}}</p>
+      </div>
+      <div class="card card-hover p-gutter-xl" data-reveal="up" data-glow>
+        <span class="w-14 h-14 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span></span>
+        <h2 class="font-headline text-headline-sm text-on-surface mt-gutter-md">{{t.about.v2t}}</h2>
+        <p class="text-body-md text-on-surface-variant mt-2">{{t.about.v2d}}</p>
+      </div>
+      <div class="card card-hover p-gutter-xl" data-reveal="up" data-glow>
+        <span class="w-14 h-14 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">handshake</span></span>
+        <h2 class="font-headline text-headline-sm text-on-surface mt-gutter-md">{{t.about.v3t}}</h2>
+        <p class="text-body-md text-on-surface-variant mt-2">{{t.about.v3d}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="container-x py-section">
+    <div class="relative overflow-hidden rounded-xl bg-primary text-snow p-gutter-xl sm:p-section-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg" data-reveal="zoom">
+      <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-snow/10 animate-spin-slow"></div>
+      <div class="relative">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg">{{t.about.ctaTitle}}</h2>
+        <p class="text-body-lg text-snow/80 mt-2">{{t.about.ctaText}}</p>
+      </div>
+      <div class="relative flex flex-wrap gap-gutter-md shrink-0">
+        <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn-glass"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>WhatsApp</a>
+        <a href="/contact" class="btn bg-snow text-ink hover:bg-snow/90">{{t.cta.contact}}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+</body>
+</html>

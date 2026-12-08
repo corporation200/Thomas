@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1">
+  <!-- Bandeau -->
+  <section class="relative overflow-hidden border-b border-outline-variant" data-glow>
+    <div class="absolute inset-0 bg-grid"></div>
+    <div class="absolute inset-0 bg-glow"></div>
+    <div class="relative container-x py-section-sm">
+      <span class="eyebrow animate-fade-up">{{t.cat.eyebrow}}</span>
+      <h1 class="font-headline text-display-md-mobile lg:text-display-lg text-on-surface mt-3" data-split>{{t.cat.title}}</h1>
+      <p class="text-body-lg text-on-surface-variant mt-3 max-w-2xl animate-fade-up" style="--d:400ms">{{t.cat.sub}}</p>
+      <div id="cat-chips" class="flex gap-2 mt-gutter-lg overflow-x-auto no-scrollbar pb-1 animate-fade-up" style="--d:550ms"></div>
+    </div>
+  </section>
+
+  <div class="container-x py-gutter-xl grid grid-cols-1 lg:grid-cols-4 gap-gutter-xl items-start">
+    <!-- Filtres (tiroir sur mobile) -->
+    <div id="filters-overlay" class="fixed inset-0 z-[55] bg-ink/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-surface-enter lg:hidden"></div>
+    <aside id="filters" class="fixed lg:sticky top-0 lg:top-24 left-0 z-[56] lg:z-auto h-full lg:h-auto w-[min(88vw,340px)] lg:w-auto -translate-x-full lg:translate-x-0 transition-transform duration-slow ease-out lg:col-span-1 bg-surface-container-low lg:bg-transparent overflow-y-auto lg:overflow-visible" aria-label="{{t.f.filters}}">
+      <div class="lg:card p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="text-title-lg text-on-surface inline-flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">tune</span>{{t.f.filters}}</h2>
+          <div class="flex items-center gap-3">
+            <button type="button" id="reset" class="text-label-sm text-on-surface-variant hover:text-rouge-vif underline">{{t.f.reset}}</button>
+            <button type="button" id="filters-close" class="lg:hidden btn-icon w-9 h-9" aria-label="{{t.a11y.close}}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.category}}</span><select id="f-cat" class="field py-2"><option value="">{{t.f.all}}</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.brand}}</span><select id="f-brand" class="field py-2"><option value="">{{t.f.all}}</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.model}}</span><input id="f-model" type="text" placeholder="{{t.f.modelPh}}" class="field py-2"></label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.priceMin}}</span><input id="f-pmin" type="number" min="0" inputmode="numeric" placeholder="0" class="field py-2 px-2.5 tabular-nums"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.priceMax}}</span><input id="f-pmax" type="number" min="0" inputmode="numeric" placeholder="200000" class="field py-2 px-2.5 tabular-nums"></label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.yearMin}}</span><input id="f-year" type="number" min="1950" inputmode="numeric" placeholder="2020" class="field py-2 px-2.5 tabular-nums"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.kmMax}}</span><input id="f-km" type="number" min="0" inputmode="numeric" placeholder="50000" class="field py-2 px-2.5 tabular-nums"></label>
+        </div>
+        <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.fuel}}</span><select id="f-fuel" class="field py-2"><option value="">{{t.f.all}}</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.f.transmission}}</span><select id="f-trans" class="field py-2"><option value="">{{t.f.all}}</option></select></label>
+        <div class="flex flex-col gap-1.5">
+          <span class="field-label-sm">{{t.f.condition}}</span>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-surface-container-high" role="radiogroup">
+            <label class="cursor-pointer"><input type="radio" name="f-state" value="" class="peer sr-only" checked><span class="block text-center py-1.5 rounded text-label-sm text-on-surface-variant peer-checked:bg-primary peer-checked:text-snow transition-colors">{{t.f.all}}</span></label>
+            <label class="cursor-pointer"><input type="radio" name="f-state" value="new" class="peer sr-only"><span class="block text-center py-1.5 rounded text-label-sm text-on-surface-variant peer-checked:bg-primary peer-checked:text-snow transition-colors">{{t.cond.new}}</span></label>
+            <label class="cursor-pointer"><input type="radio" name="f-state" value="used" class="peer sr-only"><span class="block text-center py-1.5 rounded text-label-sm text-on-surface-variant peer-checked:bg-primary peer-checked:text-snow transition-colors">{{t.cond.used}}</span></label>
+          </div>
+        </div>
+        <button type="button" id="filters-apply" class="lg:hidden btn-primary w-full mt-2">{{t.f.show}}</button>
+      </div>
+    </aside>
+
+    <!-- Résultats -->
+    <section class="lg:col-span-3 flex flex-col gap-gutter-lg" aria-label="{{t.cat.title}}">
+      <div id="recherche" class="card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md scroll-mt-28">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input id="f-search" type="search" aria-label="{{t.f.search}}" placeholder="{{t.f.search}}" class="field py-2 pl-10">
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button type="button" id="filters-toggle" class="lg:hidden btn-secondary btn-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>{{t.f.filters}}
+            <span id="filters-active" class="hidden badge-red px-2 py-0"></span>
+          </button>
+          <span id="results-count" class="text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap" aria-live="polite">…</span>
+          <select id="f-sort" aria-label="{{t.f.sort}}" class="field py-2 w-auto">
+            <option value="newest">{{t.sort.newest}}</option>
+            <option value="price-asc">{{t.sort.priceAsc}}</option>
+            <option value="price-desc">{{t.sort.priceDesc}}</option>
+            <option value="km-asc">{{t.sort.kmAsc}}</option>
+            <option value="year-desc">{{t.sort.yearDesc}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="active-filters" class="flex flex-wrap gap-2 empty:hidden"></div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+      <div id="empty" class="hidden card p-gutter-xl text-center flex-col items-center gap-gutter-md">
+        <span class="w-16 h-16 rounded-full bg-primary/15 inline-flex items-center justify-center animate-float"><span class="material-symbols-outlined text-rouge-vif text-headline-md" aria-hidden="true">search_off</span></span>
+        <p id="empty-title" class="text-title-lg text-on-surface"></p>
+        <p id="empty-text" class="text-body-md text-on-surface-variant max-w-md"></p>
+        <div class="flex flex-wrap justify-center gap-gutter-sm">
+          <button type="button" id="reset2" class="btn-secondary">{{t.cat.empty.reset}}</button>
+          <a href="/contact?objet=recherche" class="btn-primary">{{t.cat.empty.request}}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+{{> footer}}
+<script>
+(async function () {
+  const { esc, t } = TM;
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  let group = params.get('groupe') || '';
+  $('catalog-grid').innerHTML = TM.skeletons(6, 'h-[420px]');
+
+  const [site, vehicles] = await Promise.all([TM.site(), TM.api('/api/vehicles')]);
+  const groupNames = { voitures: t('nav.cars'), 'deux-roues': t('nav.twoWheels') };
+
+  const opt = (value, label) => `<option value="${esc(value)}">${esc(label)}</option>`;
+  const uniq = (key) => [...new Set(vehicles.map((v) => v[key]).filter(Boolean))];
+  $('f-cat').insertAdjacentHTML('beforeend', site.categories.map((c) => opt(c.id, TM.catName(c))).join(''));
+  $('f-brand').insertAdjacentHTML('beforeend', uniq('brand').sort((a, b) => a.localeCompare(b)).map((b) => opt(b, b)).join(''));
+  $('f-fuel').insertAdjacentHTML('beforeend', uniq('fuel').map((f) => opt(f, TM.fuel(f))).join(''));
+  $('f-trans').insertAdjacentHTML('beforeend', uniq('transmission').map((x) => opt(x, TM.trans(x))).join(''));
+
+  // Pastilles de catégories
+  $('cat-chips').innerHTML = `<button type="button" data-chip="" class="cat-chip badge-neutral px-4 py-2 transition-all hover:border-rouge-vif">${esc(t('f.all'))}</button>` +
+    site.categories.map((c) => `<button type="button" data-chip="${esc(c.id)}" class="cat-chip badge-neutral px-4 py-2 transition-all hover:border-rouge-vif"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">${esc(c.icon)}</span>${esc(TM.catName(c))}<span class="opacity-60 tabular-nums">${c.count}</span></button>`).join('');
+  $('cat-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-chip]'); if (!b) return; $('f-cat').value = b.dataset.chip; group = ''; apply(); });
+
+  const map = { cat: 'f-cat', marque: 'f-brand', pmin: 'f-pmin', pmax: 'f-pmax', q: 'f-search' };
+  for (const [p, id] of Object.entries(map)) if (params.get(p)) $(id).value = params.get(p);
+  const ids = ['f-cat', 'f-brand', 'f-model', 'f-pmin', 'f-pmax', 'f-year', 'f-km', 'f-fuel', 'f-trans', 'f-search'];
+  const stateVal = () => document.querySelector('input[name=f-state]:checked').value;
+  const labels = { 'f-cat': t('f.category'), 'f-brand': t('f.brand'), 'f-model': t('f.model'), 'f-pmin': t('f.priceMin'), 'f-pmax': t('f.priceMax'), 'f-year': t('f.yearMin'), 'f-km': t('f.kmMax'), 'f-fuel': t('f.fuel'), 'f-trans': t('f.transmission') };
+
+  function apply() {
+    const val = (id) => $(id).value.trim();
+    const n = (id, d) => { const x = parseFloat(val(id)); return Number.isFinite(x) ? x : d; };
+    const cat = val('f-cat'), brand = val('f-brand'), model = val('f-model').toLowerCase(), search = val('f-search').toLowerCase();
+    const pmin = n('f-pmin', 0), pmax = n('f-pmax', Infinity), ymin = n('f-year', 0), kmax = n('f-km', Infinity);
+    const fuel = val('f-fuel'), trans = val('f-trans'), state = stateVal(), sort = val('f-sort');
+    const groupCats = group ? site.categories.filter((c) => c.group === group).map((c) => c.id) : null;
+
+    const list = vehicles.filter((v) =>
+      (!groupCats || groupCats.includes(v.category)) && (!cat || v.category === cat) && (!brand || v.brand === brand) &&
+      (!model || v.model.toLowerCase().includes(model)) &&
+      (!search || `${v.brand} ${v.model} ${v.categoryName} ${v.categoryNameEn} ${v.color || ''}`.toLowerCase().includes(search)) &&
+      v.price >= pmin && v.price <= pmax && v.year >= ymin && v.mileage <= kmax &&
+      (!fuel || v.fuel === fuel) && (!trans || v.transmission === trans) && (!state || v.condition === state));
+
+    const sorters = {
+      'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price,
+      'km-asc': (a, b) => a.mileage - b.mileage, 'year-desc': (a, b) => b.year - a.year,
+      newest: (a, b) => String(b.createdAt).localeCompare(String(a.createdAt)),
+    };
+    list.sort(sorters[sort] || sorters.newest);
+
+    $('catalog-grid').innerHTML = list.map(TM.vehicleCard).join('');
+    const none = list.length === 0;
+    $('empty').classList.toggle('hidden', !none); $('empty').classList.toggle('flex', none);
+    $('empty-title').textContent = vehicles.length ? t('cat.empty.t') : t('cat.noStock.t');
+    $('empty-text').textContent = vehicles.length ? t('cat.empty.d') : t('cat.noStock.d');
+    $('reset2').classList.toggle('hidden', !vehicles.length);
+    $('results-count').textContent = list.length + ' ' + TM.plural(list.length);
+
+    // Filtres actifs (pastilles)
+    const chips = [];
+    if (group && groupNames[group]) chips.push(['group', groupNames[group]]);
+    for (const id of ids) {
+      if (id === 'f-search' || !val(id)) continue;
+      const el = $(id);
+      chips.push([id, `${labels[id]} : ${el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : val(id)}`]);
+    }
+    if (state) chips.push(['state', TM.cond(state)]);
+    $('active-filters').innerHTML = chips.map(([k, label]) =>
+      `<button type="button" data-remove="${k}" class="badge-neutral gap-1 animate-pop hover:border-rouge-vif">${esc(label)}<span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span><span class="sr-only">${esc(t('f.removeFilter'))}</span></button>`).join('');
+    $('filters-active').textContent = chips.length;
+    $('filters-active').classList.toggle('hidden', !chips.length);
+    document.querySelectorAll('.cat-chip').forEach((b) => {
+      const on = b.dataset.chip === cat;
+      b.classList.toggle('!bg-primary', on); b.classList.toggle('!text-snow', on); b.classList.toggle('!border-primary', on);
+    });
+
+    const q = new URLSearchParams();
+    for (const [p, id] of Object.entries(map)) if (val(id)) q.set(p, val(id));
+    if (group) q.set('groupe', group);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    TM.reveal($('catalog-grid'));
+  }
+
+  $('active-filters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-remove]'); if (!b) return;
+    const k = b.dataset.remove;
+    if (k === 'group') group = ''; else if (k === 'state') document.querySelector('input[name=f-state][value=""]').checked = true; else $(k).value = '';
+    apply();
+  });
+
+  let timer;
+  ids.concat('f-sort').forEach((id) => {
+    $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 150); });
+    $(id).addEventListener('change', apply);
+  });
+  document.querySelectorAll('input[name=f-state]').forEach((r) => r.addEventListener('change', apply));
+  const reset = () => { ids.forEach((id) => ($(id).value = '')); document.querySelector('input[name=f-state][value=""]').checked = true; group = ''; apply(); };
+  $('reset').onclick = reset; $('reset2').onclick = reset;
+
+  // Tiroir de filtres (mobile)
+  const drawer = (open) => {
+    $('filters').classList.toggle('-translate-x-full', !open);
+    $('filters-overlay').classList.toggle('opacity-0', !open);
+    $('filters-overlay').classList.toggle('pointer-events-none', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  $('filters-toggle').onclick = () => drawer(true);
+  $('filters-close').onclick = () => drawer(false);
+  $('filters-apply').onclick = () => drawer(false);
+  $('filters-overlay').onclick = () => drawer(false);
+
+  apply();
+})();
+</script>
+</body>
+</html>

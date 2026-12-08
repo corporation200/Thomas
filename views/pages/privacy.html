@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1">
+  <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-low">
+    <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+    <div class="relative container-x py-section-sm max-w-4xl flex items-end justify-between gap-gutter-lg">
+      <div>
+        <span class="eyebrow" data-reveal="up">{{t.legal.eyebrow}}</span>
+        <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split><!--lang:fr-->Politique de confidentialité<!--/lang--><!--lang:en-->Privacy policy<!--/lang--></h1>
+      </div>
+      <span class="hidden sm:inline-flex w-20 h-20 shrink-0 rounded-2xl bg-primary/10 text-rouge-vif items-center justify-center animate-float"><span class="material-symbols-outlined text-display-md-mobile" aria-hidden="true">shield_lock</span></span>
+    </div>
+  </section>
+  <div class="container-x py-section-sm max-w-4xl">
+    <article class="prose-legal" data-reveal="up">
+<!--lang:fr-->
+      <h2>Responsable du traitement</h2>
+      <p>{{settings.legalName}}, {{settings.address}} — {{settings.email}}.</p>
+      <h2>Données collectées</h2>
+      <p>Lorsque vous utilisez nos formulaires de contact ou de demande d'information, nous collectons : nom et prénom, e-mail, téléphone, pays, véhicule concerné et message.</p>
+      <p>Lorsque vous passez une commande, nous collectons en plus : adresse postale et de livraison, formule de paiement choisie, ainsi que les messages et fichiers (photos, vidéos, documents) échangés dans votre espace commande.</p>
+      <h2>Finalités et base légale</h2>
+      <p>Ces données sont utilisées pour répondre à vos demandes, traiter et suivre votre commande (exécution du contrat ou mesures précontractuelles prises à votre demande) et respecter nos obligations légales.</p>
+      <h2>Durée de conservation</h2>
+      <p>Les demandes sont conservées au maximum 3 ans après le dernier contact. Les données de commande sont conservées pendant la durée nécessaire à la relation commerciale, puis archivées selon les durées légales applicables.</p>
+      <h2>Destinataires</h2>
+      <p>Vos données sont destinées exclusivement à l'équipe de {{settings.legalName}} et, si nécessaire, à ses prestataires de transport. Elles ne sont ni vendues ni cédées à des tiers.</p>
+      <h2>Cookies et stockage local</h2>
+      <p>Le site n'utilise que des cookies et un stockage local strictement nécessaires : choix de la langue, du thème clair/sombre, mémorisation de votre choix sur les cookies, accès à vos commandes depuis cet appareil et session de l'espace administrateur. Aucun cookie publicitaire n'est déposé.</p>
+      <h2>Vos droits</h2>
+      <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Pour l'exercer, écrivez à {{settings.email}}. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+<!--/lang-->
+<!--lang:en-->
+      <h2>Data controller</h2>
+      <p>{{settings.legalName}}, {{settings.address}} — {{settings.email}}.</p>
+      <h2>Data we collect</h2>
+      <p>When you use our contact or information forms, we collect: full name, email, phone, country, the vehicle concerned and your message.</p>
+      <p>When you place an order, we also collect: postal and delivery address, the payment option chosen, and the messages and files (photos, videos, documents) exchanged in your order area.</p>
+      <h2>Purposes and legal basis</h2>
+      <p>This data is used to answer your requests, process and follow up your order (performance of a contract or pre-contractual steps taken at your request) and meet our legal obligations.</p>
+      <h2>Retention</h2>
+      <p>Requests are kept for up to 3 years after the last contact. Order data is kept for as long as the business relationship requires, then archived for the applicable legal periods.</p>
+      <h2>Recipients</h2>
+      <p>Your data is used only by the {{settings.legalName}} team and, when needed, its transport providers. It is never sold or passed on to third parties.</p>
+      <h2>Cookies and local storage</h2>
+      <p>The website only uses strictly necessary cookies and local storage: language, light/dark theme, your cookie choice, access to your orders from this device and the admin session. No advertising cookies are used.</p>
+      <h2>Your rights</h2>
+      <p>Under the GDPR you have the right to access, rectify, erase, restrict, port and object to the processing of your data. To exercise these rights, write to {{settings.email}}. You may also lodge a complaint with the CNIL (www.cnil.fr).</p>
+<!--/lang-->
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

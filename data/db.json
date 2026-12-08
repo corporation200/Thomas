@@ -1,0 +1,274 @@
+{
+  "settings": {
+    "heroTitle": "TROUVEZ LE VÉHICULE QUI VOUS CORRESPOND",
+    "heroSubtitle": "Découvrez notre sélection de voitures, motos, scooters et solutions de mobilité. Des véhicules sélectionnés pour répondre à vos besoins, avec un accompagnement personnalisé.",
+    "phone": "À renseigner",
+    "whatsapp": "33600000000",
+    "email": "contact@thomas-mobility.fr",
+    "address": "À renseigner — France",
+    "hours": "Lundi – Samedi, 09h00 – 19h00",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "legalName": "THOMAS MOBILITY",
+    "legalForm": "À renseigner",
+    "siret": "À renseigner",
+    "vatNumber": "À renseigner",
+    "director": "À renseigner",
+    "host": "À renseigner (nom, adresse et téléphone de l'hébergeur)",
+    "heroTitleEn": "FIND THE VEHICLE THAT SUITS YOU",
+    "heroSubtitleEn": "Discover our selection of cars, motorbikes, scooters and mobility solutions. Vehicles chosen to meet your needs, with personal support.",
+    "hoursEn": "Monday – Saturday, 9am – 7pm",
+    "paymentInstructions": "Les coordonnées bancaires (IBAN) et les modalités de règlement vous sont communiquées par le vendeur dans la discussion après confirmation de la commande.",
+    "paymentInstructionsEn": "Bank details (IBAN) and payment terms are shared by the seller in the chat once your order is confirmed.",
+    "depositMin": 10,
+    "depositMax": 30,
+    "maxInstallments": 12
+  },
+  "categories": [
+    {
+      "id": "voitures",
+      "name": "Voitures",
+      "icon": "directions_car",
+      "image": "/images/cat-voitures.jpg",
+      "group": "voitures",
+      "nameEn": "Cars"
+    },
+    {
+      "id": "sans-permis",
+      "name": "Voitures sans permis",
+      "icon": "electric_car",
+      "image": "/images/cat-sans-permis.jpg",
+      "group": "voitures",
+      "nameEn": "Licence-free cars"
+    },
+    {
+      "id": "motos",
+      "name": "Motos",
+      "icon": "two_wheeler",
+      "image": "/images/cat-motos.jpg",
+      "group": "deux-roues",
+      "nameEn": "Motorbikes"
+    },
+    {
+      "id": "scooters",
+      "name": "Scooters",
+      "icon": "moped",
+      "image": "",
+      "group": "deux-roues",
+      "nameEn": "Scooters"
+    },
+    {
+      "id": "velos",
+      "name": "Vélos électriques",
+      "icon": "electric_bike",
+      "image": "/images/cat-velos.jpg",
+      "group": "deux-roues",
+      "nameEn": "E-bikes"
+    },
+    {
+      "id": "utilitaires",
+      "name": "Véhicules utilitaires",
+      "icon": "local_shipping",
+      "image": "",
+      "group": "utilitaires",
+      "nameEn": "Vans & utility"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vmxf51abqc27et",
+      "slug": "bvcn-f-vc-vc-2026",
+      "brand": "bvcn f",
+      "model": "vc vc",
+      "category": "voitures",
+      "condition": "used",
+      "year": 2026,
+      "mileage": 0,
+      "price": 10000,
+      "fuel": "",
+      "transmission": "",
+      "power": "",
+      "doors": 0,
+      "seats": 0,
+      "color": "",
+      "description": "",
+      "descriptionEn": "",
+      "equipment": [],
+      "equipmentEn": [],
+      "specs": [],
+      "featured": false,
+      "available": true,
+      "status": "published",
+      "media": [],
+      "createdAt": "2026-12-08T20:14:37.958Z",
+      "updatedAt": "2026-12-08T20:14:37.958Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Marc-Antoine D.",
+      "location": "Genève, Suisse",
+      "text": "Dossier traité avec un grand sérieux de Paris jusqu'à la livraison à Genève. Le véhicule était strictement conforme aux photos.",
+      "published": false,
+      "example": true,
+      "textEn": "Handled very professionally from Paris to delivery in Geneva. The vehicle was exactly as shown in the photos."
+    },
+    {
+      "id": "t2",
+      "name": "Sophie L.",
+      "location": "Lyon, France",
+      "text": "Équipe réactive sur WhatsApp, historique d'entretien complet fourni avant la réservation. Une expérience rassurante.",
+      "published": false,
+      "example": true,
+      "textEn": "Responsive team on WhatsApp, full service history provided before booking. A reassuring experience."
+    },
+    {
+      "id": "t3",
+      "name": "Karim B.",
+      "location": "Bruxelles, Belgique",
+      "text": "Commande de deux utilitaires et d'un scooter pour notre société. Délais tenus et accompagnement administratif impeccable.",
+      "published": false,
+      "example": true,
+      "textEn": "We ordered two vans and a scooter for our company. Deadlines met and excellent admin support."
+    }
+  ],
+  "inquiries": [],
+  "visits": {
+    "2026-12": 18
+  },
+  "orders": [
+    {
+      "id": "omxf54br8n6m6d",
+      "number": "TM-2026-0001",
+      "token": "80a39a53bff108a03f6d560900b4fc6e9d0525f0180d6f56",
+      "lang": "fr",
+      "vehicleId": "vmxf51abqc27et",
+      "vehicle": {
+        "id": "vmxf51abqc27et",
+        "slug": "bvcn-f-vc-vc-2026",
+        "brand": "bvcn f",
+        "model": "vc vc",
+        "year": 2026,
+        "condition": "used",
+        "mileage": 0,
+        "fuel": "",
+        "transmission": "",
+        "cover": "",
+        "price": 10000
+      },
+      "customer": {
+        "name": "lk jlvlk lk",
+        "email": "kdjv@gmail.com",
+        "phone": "+33 14250125",
+        "country": "francd",
+        "city": "",
+        "address": "",
+        "zip": ""
+      },
+      "delivery": {
+        "mode": "home",
+        "address": "klf",
+        "city": "vfkl",
+        "zip": "",
+        "country": "francd"
+      },
+      "notes": "",
+      "total": 10000,
+      "payment": {
+        "mode": "deposit",
+        "depositPct": 30,
+        "installments": 0,
+        "lines": [
+          {
+            "kind": "deposit",
+            "pct": 30,
+            "due": "order",
+            "amount": 3000,
+            "paid": true,
+            "paidAt": "2026-12-08T20:20:04.362Z"
+          },
+          {
+            "kind": "balance",
+            "due": "delivery",
+            "amount": 7000,
+            "paid": false
+          }
+        ]
+      },
+      "status": "pending",
+      "createdAt": "2026-12-08T20:16:59.780Z",
+      "updatedAt": "2026-12-08T20:20:07.452Z",
+      "adminNote": ""
+    }
+  ],
+  "messages": [
+    {
+      "id": "mmxf54br87xm89",
+      "orderId": "omxf54br8n6m6d",
+      "from": "system",
+      "text": "",
+      "key": "sys.order_created",
+      "vars": null,
+      "attachments": [],
+      "createdAt": "2026-12-08T20:16:59.780Z",
+      "readByAdmin": true,
+      "readByClient": true
+    },
+    {
+      "id": "mmxf54u8s5vr1v",
+      "orderId": "omxf54br8n6m6d",
+      "from": "client",
+      "text": "salut",
+      "key": null,
+      "vars": null,
+      "attachments": [],
+      "createdAt": "2026-12-08T20:17:23.740Z",
+      "readByAdmin": true,
+      "readByClient": true
+    },
+    {
+      "id": "mmxf55iqroiq8g",
+      "orderId": "omxf54br8n6m6d",
+      "from": "admin",
+      "text": "comment allez vous",
+      "key": null,
+      "vars": null,
+      "attachments": [],
+      "createdAt": "2026-12-08T20:17:55.491Z",
+      "readByAdmin": true,
+      "readByClient": true
+    },
+    {
+      "id": "mmxf57yurjcwt3",
+      "orderId": "omxf54br8n6m6d",
+      "from": "admin",
+      "text": "Les coordonnées bancaires (IBAN) et les modalités de règlement vous sont communiquées par le vendeur dans la discussion après confirmation de la commande.",
+      "key": null,
+      "vars": null,
+      "attachments": [],
+      "createdAt": "2026-12-08T20:19:49.683Z",
+      "readByAdmin": true,
+      "readByClient": true
+    },
+    {
+      "id": "mmxf58a6itplm9",
+      "orderId": "omxf54br8n6m6d",
+      "from": "system",
+      "text": "",
+      "key": "sys.payment_received",
+      "vars": {
+        "amount": 3000
+      },
+      "attachments": [],
+      "createdAt": "2026-12-08T20:20:04.362Z",
+      "readByAdmin": true,
+      "readByClient": true
+    }
+  ],
+  "counters": {
+    "order": 1
+  }
+}

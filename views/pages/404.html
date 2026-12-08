@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<meta name="robots" content="noindex">
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+<main id="contenu" class="flex-1 relative overflow-hidden">
+  <div class="absolute inset-0 bg-grid opacity-50 pointer-events-none [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]"></div>
+  <div class="relative container-x py-section w-full flex flex-col items-center justify-center text-center gap-gutter-lg">
+    <div class="relative">
+      <p class="font-mono text-[120px] sm:text-[180px] leading-none font-semibold text-gradient animate-fade-up">404</p>
+      <span class="absolute -right-6 top-4 material-symbols-outlined text-display-md-mobile text-rouge-vif animate-bounce-soft" aria-hidden="true">car_crash</span>
+    </div>
+    <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-reveal="up">{{t.e404.title}}</h1>
+    <p class="text-body-lg text-on-surface-variant max-w-lg" data-reveal="up">{{t.e404.text}}</p>
+    <div class="flex flex-wrap justify-center gap-gutter-md" data-reveal="up">
+      <a href="/vehicules" class="btn-primary">{{t.e404.cta1}}</a>
+      <a href="/" class="btn-secondary">{{t.e404.cta2}}</a>
+    </div>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

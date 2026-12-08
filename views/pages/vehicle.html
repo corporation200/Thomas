@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 container-x py-gutter-xl w-full flex flex-col gap-section-sm">
+  <div id="loading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl"><div class="skeleton lg:col-span-7 aspect-video"></div><div class="skeleton lg:col-span-5 h-96"></div></div>
+
+  <div id="vehicle" class="hidden flex-col gap-section-sm">
+    <nav aria-label="Breadcrumb" class="text-label-sm text-on-surface-variant animate-fade-in">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-on-surface">{{t.nav.home}}</a></li>
+        <li aria-hidden="true" class="opacity-50">/</li>
+        <li><a href="/vehicules" class="hover:text-on-surface">{{t.nav.vehicles}}</a></li>
+        <li aria-hidden="true" class="opacity-50">/</li>
+        <li><a id="bc-cat" href="/vehicules" class="hover:text-on-surface"></a></li>
+        <li aria-hidden="true" class="opacity-50">/</li>
+        <li id="bc-name" class="text-on-surface" aria-current="page"></li>
+      </ol>
+    </nav>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Galerie -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md" data-reveal="left">
+        <div id="stage" class="group relative aspect-[16/10] rounded-xl overflow-hidden border border-outline-variant bg-surface-container"></div>
+        <div id="thumbs" class="flex gap-gutter-sm overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Synthèse -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24" data-reveal="right">
+        <div class="card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-primary/15 blur-3xl pointer-events-none"></div>
+          <div id="status-badges" class="relative flex items-center gap-2 flex-wrap"></div>
+          <div class="relative">
+            <p id="v-brand" class="text-label-lg text-on-surface-variant"></p>
+            <h1 id="v-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-1"></h1>
+            <p id="v-price" class="font-mono text-display-md-mobile lg:text-display-md text-on-surface tabular-nums mt-3"></p>
+            <p id="v-deposit" class="mt-2 inline-flex items-center gap-1.5 text-label-lg text-on-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">savings</span><span></span></p>
+          </div>
+          <div id="v-quick" class="relative grid grid-cols-3 gap-2"></div>
+          <div id="v-note" class="hidden relative p-3 rounded-md border text-body-md"></div>
+          <div class="relative flex flex-col gap-gutter-sm">
+            <a id="btn-order" href="#" class="btn-primary w-full py-4 text-title-md shadow-glow">
+              <span class="material-symbols-outlined" aria-hidden="true">shopping_cart_checkout</span>{{t.v.order}}
+            </a>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <a href="#demande-info" class="btn-secondary w-full"><span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span><span class="truncate">{{t.v.info}}</span></a>
+              <a id="v-whatsapp" href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn-secondary w-full"><span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">chat</span><span class="truncate">WhatsApp</span></a>
+            </div>
+            <p class="text-label-sm text-on-surface-variant flex items-start gap-1.5"><span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified_user</span>{{t.v.secure}}</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <div id="desc-card" class="card p-gutter-lg sm:p-gutter-xl" data-reveal>
+          <h2 class="font-headline text-headline-md text-on-surface mb-gutter-md">{{t.v.description}}</h2>
+          <p id="v-desc" class="text-body-lg text-on-surface-variant whitespace-pre-line"></p>
+        </div>
+        <div class="card p-gutter-lg sm:p-gutter-xl" data-reveal>
+          <h2 class="font-headline text-headline-md text-on-surface mb-gutter-lg">{{t.v.specs}}</h2>
+          <dl id="v-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-px bg-outline-variant rounded-lg overflow-hidden border border-outline-variant"></dl>
+        </div>
+        <div id="equipment-card" class="card p-gutter-lg sm:p-gutter-xl" data-reveal>
+          <h2 class="font-headline text-headline-md text-on-surface mb-gutter-md">{{t.v.equipment}}</h2>
+          <ul id="v-equipment" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm text-body-md text-on-surface-variant" data-stagger></ul>
+        </div>
+      </div>
+
+      <div id="demande-info" class="lg:col-span-5 card p-gutter-lg sm:p-gutter-xl scroll-mt-28" data-reveal>
+        <h2 class="font-headline text-headline-md text-on-surface mb-2">{{t.v.infoTitle}}</h2>
+        <p class="text-body-md text-on-surface-variant mb-gutter-lg">{{t.v.infoSub}}</p>
+        <form id="inquiry-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.vehicle}}</span><input id="f-vehicle" type="text" readonly class="field bg-surface-container-high text-on-surface-variant"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.name}} *</span><input name="name" type="text" required autocomplete="name" placeholder="{{t.form.namePh}}" class="field"></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.email}} *</span><input name="email" type="email" required autocomplete="email" class="field"></label>
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.phone}} *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+33 6 00 00 00 00" class="field"></label>
+          </div>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.country}} *</span><input name="country" type="text" required autocomplete="country-name" placeholder="{{t.form.countryPh}}" class="field"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.message}} *</span><textarea name="message" rows="4" required placeholder="{{t.form.messagePh}}" class="field"></textarea></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+          <label class="flex items-start gap-2 text-label-sm text-on-surface-variant"><input type="checkbox" required class="check mt-0.5"><span>{{t.form.consent}} (<a href="/confidentialite" class="underline">{{t.form.privacy}}</a>).</span></label>
+          <button type="submit" class="btn-primary w-full">{{t.form.send}}</button>
+          <div data-form-error class="hidden p-3 rounded-md bg-error/15 border border-error text-body-md text-on-surface" role="alert"></div>
+          <div data-form-success class="hidden p-3 rounded-md bg-success/15 border border-success text-body-md text-on-surface" role="status">{{t.form.success}}</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="similar-section">
+      <div class="flex items-end justify-between mb-gutter-lg" data-reveal>
+        <h2 class="section-title">{{t.v.similar}}</h2>
+        <a href="/vehicules" class="group inline-flex items-center gap-2 text-label-lg hover:text-rouge-vif">{{t.home.featured.all}}<span class="material-symbols-outlined text-title-md transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div id="similar" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg"></div>
+    </section>
+  </div>
+
+  <div id="not-found" class="hidden card p-gutter-xl text-center flex-col items-center gap-gutter-md">
+    <p class="text-title-lg text-on-surface">{{t.v.unavailable}}</p>
+    <a href="/vehicules" class="btn-primary">{{t.v.back}}</a>
+  </div>
+</main>
+
+<!-- Visionneuse -->
+<div id="lightbox" class="hidden fixed inset-0 z-[85] bg-ink/95 backdrop-blur items-center justify-center p-gutter-md" role="dialog" aria-modal="true">
+  <button type="button" id="lb-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-snow/10 text-snow inline-flex items-center justify-center hover:bg-snow/20" aria-label="{{t.a11y.close}}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  <button type="button" id="lb-prev" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-snow/10 text-snow inline-flex items-center justify-center hover:bg-snow/20" aria-label="{{t.a11y.prev}}"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+  <div id="lb-content" class="max-h-[85vh] max-w-[92vw] flex items-center justify-center"></div>
+  <button type="button" id="lb-next" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-snow/10 text-snow inline-flex items-center justify-center hover:bg-snow/20" aria-label="{{t.a11y.next}}"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+  <p id="lb-count" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-label-sm text-snow/70 tabular-nums"></p>
+</div>
+
+{{> footer}}
+<script>
+(async function () {
+  const { esc, t, price } = TM;
+  const $ = (id) => document.getElementById(id);
+  const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
+  let data, site;
+  try { [data, site] = await Promise.all([TM.api('/api/vehicles/' + encodeURIComponent(slug)), TM.site()]); }
+  catch (e) { $('loading').remove(); $('not-found').classList.replace('hidden', 'flex'); return; }
+
+  const v = data.vehicle;
+  const name = `${v.brand} ${v.model}`;
+  $('loading').remove();
+  $('vehicle').classList.replace('hidden', 'flex');
+
+  $('bc-cat').textContent = TM.vCat(v);
+  $('bc-cat').href = '/vehicules?cat=' + encodeURIComponent(v.category);
+  $('bc-name').textContent = name;
+  $('v-brand').textContent = `${v.brand} • ${TM.vCat(v)} • ${v.year}`;
+  $('v-title').textContent = v.model;
+  $('v-price').textContent = price(v.price);
+  $('f-vehicle').value = `${name} (${v.year})`;
+
+  const minPct = site.settings.depositMin;
+  $('v-deposit').querySelector('span:last-child').textContent = t('v.depositFrom', { amount: price(Math.round(v.price * minPct / 100)), pct: minPct });
+
+  const badges = [TM.statusBadge({ ...v, status: 'published' })];
+  if (v.status === 'reserved') badges.push(`<span class="badge bg-warning text-on-warning">${t('status.reserved')}</span>`);
+  else if (v.status === 'sold') badges.push(`<span class="badge-neutral">${t('status.sold')}</span>`);
+  else badges.push(v.available
+    ? `<span class="badge bg-success/15 text-success border border-success/40"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>${t('avail.now')}</span>`
+    : `<span class="badge bg-warning/15 text-warning border border-warning/40">${t('avail.order')}</span>`);
+  $('status-badges').innerHTML = badges.join('');
+
+  // Statut : commande possible ?
+  const orderBtn = $('btn-order');
+  if (v.status === 'published') orderBtn.href = '/commander/' + encodeURIComponent(v.slug);
+  else {
+    orderBtn.classList.add('pointer-events-none', 'opacity-50'); orderBtn.removeAttribute('href'); orderBtn.setAttribute('aria-disabled', 'true');
+    const note = $('v-note');
+    note.textContent = t(v.status === 'sold' ? 'v.soldNote' : 'v.reservedNote');
+    note.className = 'relative p-3 rounded-md border text-body-md bg-warning/10 border-warning/40 text-on-surface';
+    $('v-deposit').classList.add('hidden');
+  }
+
+  // Infos rapides
+  const quick = [['speed', TM.km(v.mileage)], ['local_gas_station', TM.fuel(v.fuel)], ['settings', TM.trans(v.transmission)]].filter(([, x]) => x);
+  $('v-quick').innerHTML = quick.map(([icon, val]) => `
+    <div class="rounded-md bg-surface-container-high p-3 flex flex-col items-center gap-1 text-center">
+      <span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">${icon}</span>
+      <span class="text-label-sm text-on-surface tabular-nums">${esc(val)}</span>
+    </div>`).join('');
+
+  const wa = $('v-whatsapp');
+  if (wa.href.includes('wa.me')) wa.href += '?text=' + encodeURIComponent(t('v.waMessage', { name: `${name} (${v.year})`, price: price(v.price), url: location.href }));
+
+  // Description
+  const desc = TM.vDesc(v);
+  if (desc) $('v-desc').textContent = desc; else $('desc-card').remove();
+
+  // Caractéristiques (standard + personnalisées)
+  const specs = [
+    [t('spec.brandModel'), name], [t('spec.year'), v.year], [t('spec.mileage'), TM.km(v.mileage)], [t('spec.fuel'), TM.fuel(v.fuel)],
+    [t('spec.power'), v.power], [t('spec.transmission'), TM.trans(v.transmission)], [t('spec.doors'), v.doors || ''], [t('spec.seats'), v.seats || ''],
+    [t('spec.color'), v.color], [t('spec.condition'), TM.cond(v.condition)], [t('spec.category'), TM.vCat(v)],
+    ...(v.specs || []).map((s) => [TM.specLabel(s), s.value]),
+  ].filter(([, val]) => val !== '' && val != null);
+  $('v-specs').innerHTML = specs.map(([k, val]) =>
+    `<div class="bg-surface-container p-gutter-md"><dt class="text-label-sm text-on-surface-variant">${esc(k)}</dt><dd class="text-title-md text-on-surface mt-1 tabular-nums">${esc(val)}</dd></div>`).join('');
+
+  const equip = TM.vEquip(v);
+  if (equip.length) {
+    $('v-equipment').innerHTML = equip.map((e) =>
+      `<li class="flex items-center gap-2" data-reveal="up"><span class="material-symbols-outlined text-rouge-vif text-title-md icon-fill" aria-hidden="true">check_circle</span>${esc(e)}</li>`).join('');
+  } else $('equipment-card').remove();
+
+  // Galerie photos + vidéos
+  const media = v.media || [];
+  let current = 0;
+  const stage = $('stage');
+  const mediaHTML = (m, big) => m.type === 'video'
+    ? `<video src="${esc(m.url)}" ${big ? 'controls autoplay playsinline' : 'muted playsinline preload="metadata"'} class="w-full h-full ${big ? 'max-h-[85vh] object-contain' : 'object-cover'} bg-ink"></video>`
+    : `<img src="${esc(m.url)}" alt="${esc(name)}" class="w-full h-full ${big ? 'max-h-[85vh] object-contain' : 'object-cover'}">`;
+
+  function show(i) {
+    if (!media.length) return;
+    current = (i + media.length) % media.length;
+    const m = media[current];
+    stage.innerHTML = `
+      <div class="absolute inset-0 animate-fade-in">${m.type === 'video'
+        ? `<video src="${esc(m.url)}" controls playsinline class="w-full h-full object-contain bg-ink"></video>`
+        : `<button type="button" class="block w-full h-full cursor-zoom-in" data-open aria-label="${esc(t('v.zoom'))}"><img src="${esc(m.url)}" alt="${esc(name)}" class="w-full h-full object-cover transition-transform duration-slow group-hover:scale-105"></button>`}</div>
+      ${media.length > 1 ? `
+        <button type="button" data-step="-1" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink/60 text-snow backdrop-blur inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" aria-label="${esc(t('a11y.prev'))}"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+        <button type="button" data-step="1" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink/60 text-snow backdrop-blur inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" aria-label="${esc(t('a11y.next'))}"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>` : ''}
+      <span class="pointer-events-none absolute bottom-3 right-3 badge bg-ink/70 text-snow backdrop-blur tabular-nums">${m.type === 'video' ? '▶ ' + esc(t('v.videoLabel')) + ' · ' : ''}${current + 1} / ${media.length}</span>`;
+    document.querySelectorAll('#thumbs button').forEach((b, j) => {
+      b.classList.toggle('ring-2', j === current); b.classList.toggle('ring-rouge-vif', j === current); b.classList.toggle('opacity-60', j !== current);
+    });
+    const active = document.querySelector(`#thumbs button[data-i="${current}"]`);
+    if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+
+  if (media.length) {
+    if (media.length > 1) {
+      $('thumbs').innerHTML = media.map((m, i) => `
+        <button type="button" data-i="${i}" class="relative shrink-0 w-28 sm:w-32 aspect-video rounded-md overflow-hidden border border-outline-variant bg-surface-container transition-all hover:opacity-100" aria-label="${i + 1}">
+          ${mediaHTML(m, false)}
+          ${m.type === 'video' ? '<span class="absolute inset-0 flex items-center justify-center bg-ink/30"><span class="material-symbols-outlined text-snow text-headline-md icon-fill" aria-hidden="true">play_circle</span></span>' : ''}
+        </button>`).join('');
+      $('thumbs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(Number(b.dataset.i)); });
+    }
+    stage.addEventListener('click', (e) => {
+      const s = e.target.closest('[data-step]'); if (s) return show(current + Number(s.dataset.step));
+      if (e.target.closest('[data-open]')) openLb();
+    });
+    show(0);
+  } else stage.innerHTML = TM.placeholder();
+
+  // Visionneuse
+  const lb = $('lightbox');
+  const lbRender = () => { $('lb-content').innerHTML = `<div class="animate-pop">${mediaHTML(media[current], true)}</div>`; $('lb-count').textContent = `${current + 1} / ${media.length}`; };
+  const openLb = () => { lbRender(); lb.classList.replace('hidden', 'flex'); document.body.style.overflow = 'hidden'; $('lb-close').focus(); };
+  const closeLb = () => { $('lb-content').innerHTML = ''; lb.classList.replace('flex', 'hidden'); document.body.style.overflow = ''; };
+  const step = (d) => { show(current + d); lbRender(); };
+  $('lb-close').onclick = closeLb; $('lb-prev').onclick = () => step(-1); $('lb-next').onclick = () => step(1);
+  if (media.length < 2) { $('lb-prev').remove(); $('lb-next').remove(); }
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft' && media.length > 1) step(-1);
+    if (e.key === 'ArrowRight' && media.length > 1) step(1);
+  });
+
+  TM.bindInquiryForm($('inquiry-form'), () => ({ vehicleId: v.id }));
+
+  if (data.similar.length) $('similar').innerHTML = data.similar.map(TM.vehicleCard).join('');
+  else $('similar-section').remove();
+  TM.reveal();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<meta name="robots" content="noindex">
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 container-x py-section-sm w-full">
+  <div class="mb-gutter-xl">
+    <span class="eyebrow">{{t.mo.eyebrow}}</span>
+    <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split>{{t.mo.title}}</h1>
+    <p class="text-body-lg text-on-surface-variant mt-2" data-reveal="up">{{t.mo.sub}}</p>
+  </div>
+  <div id="orders" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+
+  <section class="mt-section-sm card p-gutter-lg sm:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center relative overflow-hidden" data-reveal="up">
+    <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+    <div class="lg:col-span-5 relative">
+      <span class="w-12 h-12 rounded-xl bg-primary/10 text-rouge-vif inline-flex items-center justify-center mb-gutter-md"><span class="material-symbols-outlined" aria-hidden="true">travel_explore</span></span>
+      <h2 class="font-headline text-headline-sm text-on-surface">{{t.mo.find.t}}</h2>
+      <p class="text-body-md text-on-surface-variant mt-1">{{t.mo.find.sub}}</p>
+    </div>
+    <form id="find-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-[1fr_1.3fr_auto] gap-gutter-sm items-end relative">
+      <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.mo.find.number}}</span><input name="number" required placeholder="TM-2026-0001" autocomplete="off" class="field font-mono uppercase"></label>
+      <label class="flex flex-col gap-1.5"><span class="field-label-sm">{{t.mo.find.email}}</span><input name="email" type="email" required autocomplete="email" class="field"></label>
+      <button type="submit" class="btn-primary h-[46px]">{{t.mo.find.btn}}<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+      <p id="find-error" class="hidden sm:col-span-3 text-body-md text-error" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+{{> footer}}
+<script>
+document.getElementById('find-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target; const err = document.getElementById('find-error'); const btn = f.querySelector('button');
+  err.classList.add('hidden'); btn.disabled = true;
+  try {
+    const { token } = await TM.api('/api/orders/find', { method: 'POST', body: JSON.stringify({ number: f.number.value, email: f.email.value }) });
+    TM.saveOrder(token);
+    location.href = '/commande/' + token;
+  } catch (ex) {
+    err.textContent = ex.message; err.classList.remove('hidden');
+    f.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 350 });
+    btn.disabled = false;
+  }
+});
+(async function () {
+  const { esc, t, price } = TM;
+  const box = document.getElementById('orders');
+  const tokens = TM.getOrders();
+  const empty = () => {
+    box.className = '';
+    box.innerHTML = `<div class="card p-gutter-xl flex flex-col items-center text-center gap-gutter-md max-w-xl mx-auto animate-fade-up">
+      <span class="w-20 h-20 rounded-full bg-surface-container-high inline-flex items-center justify-center animate-float"><span class="material-symbols-outlined text-display-md-mobile text-rouge-vif" aria-hidden="true">receipt_long</span></span>
+      <p class="font-headline text-headline-sm text-on-surface">${esc(t('mo.empty.t'))}</p>
+      <p class="text-body-md text-on-surface-variant">${esc(t('mo.empty'))}</p>
+      <a href="/vehicules" class="btn-primary">${esc(t('mo.browse'))}</a></div>`;
+  };
+  if (!tokens.length) return empty();
+  box.innerHTML = TM.skeletons(Math.min(tokens.length, 4), 'h-40');
+  let list = [];
+  try { list = await TM.api('/api/orders/lookup', { method: 'POST', body: JSON.stringify({ tokens }) }); } catch (e) { /* vide */ }
+  if (!list.length) return empty();
+  list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const tone = (s) => s === 'cancelled' ? 'bg-error text-on-error' : s === 'delivered' ? 'bg-success text-on-success' : s === 'pending' ? 'bg-warning text-on-warning' : 'bg-primary text-on-primary';
+  box.innerHTML = list.map((o, i) => `
+    <a href="/commande/${esc(o.token)}" class="card card-hover group flex gap-gutter-md p-gutter-md overflow-hidden" data-reveal="up" style="--i:${i}" data-glow>
+      <div class="w-32 sm:w-40 aspect-[4/3] rounded-md overflow-hidden bg-surface-container-high shrink-0">${o.vehicle.cover ? `<img src="${esc(o.vehicle.cover)}" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-slow">` : TM.placeholder()}</div>
+      <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-on-surface-variant">${esc(o.number)}</span><span class="badge ${tone(o.status)}">${esc(t('o.status.' + o.status))}</span></div>
+        <p class="text-title-lg text-on-surface truncate group-hover:text-rouge-vif transition-colors">${esc(o.vehicle.brand)} ${esc(o.vehicle.model)}</p>
+        <p class="text-label-sm text-on-surface-variant">${esc(t('o.placed', { date: TM.date(o.createdAt) }))}</p>
+        <div class="mt-auto flex items-center justify-between gap-2">
+          <span class="font-mono text-title-md text-on-surface">${price(o.total)}</span>
+          ${o.unread ? `<span class="badge-red animate-pulse"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>${o.unread} ${esc(t('mo.newMessages'))}</span>` : `<span class="text-label-lg text-rouge-vif inline-flex items-center gap-1">${esc(t('mo.open'))}<span class="material-symbols-outlined text-title-md group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span></span>`}
+        </div>
+      </div>
+    </a>`).join('');
+  TM.reveal(box);
+})();
+</script>
+</body>
+</html>

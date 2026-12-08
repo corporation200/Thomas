@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1">
+  <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-low">
+    <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+    <div class="relative container-x py-section-sm max-w-4xl flex items-end justify-between gap-gutter-lg">
+      <div>
+        <span class="eyebrow" data-reveal="up">{{t.legal.eyebrow}}</span>
+        <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split><!--lang:fr-->Mentions légales<!--/lang--><!--lang:en-->Legal notice<!--/lang--></h1>
+      </div>
+      <span class="hidden sm:inline-flex w-20 h-20 shrink-0 rounded-2xl bg-primary/10 text-rouge-vif items-center justify-center animate-float"><span class="material-symbols-outlined text-display-md-mobile" aria-hidden="true">gavel</span></span>
+    </div>
+  </section>
+  <div class="container-x py-section-sm max-w-4xl">
+    <article class="prose-legal" data-reveal="up">
+<!--lang:fr-->
+      <h2>Éditeur du site</h2>
+      <p>Le site est édité par <strong>{{settings.legalName}}</strong>, {{settings.legalForm}}.</p>
+      <ul>
+        <li>Siège social : {{settings.address}}</li>
+        <li>SIRET : {{settings.siret}}</li>
+        <li>N° de TVA intracommunautaire : {{settings.vatNumber}}</li>
+        <li>Téléphone : {{settings.phone}}</li>
+        <li>E-mail : {{settings.email}}</li>
+        <li>Directeur de la publication : {{settings.director}}</li>
+      </ul>
+      <h2>Hébergement</h2>
+      <p>{{settings.host}}</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus présents sur ce site (textes, logo, photographies, vidéos, éléments graphiques) est la propriété de {{settings.legalName}} ou fait l'objet d'une autorisation d'utilisation. Toute reproduction, totale ou partielle, sans autorisation préalable est interdite.</p>
+      <h2>Informations sur les véhicules</h2>
+      <p>Les photographies, vidéos et descriptions des véhicules sont fournies à titre indicatif. Les caractéristiques, prix et disponibilités peuvent évoluer ; seule l'offre commerciale confirmée par {{settings.legalName}} fait foi.</p>
+      <h2>Contact</h2>
+      <p>Pour toute question relative au site, vous pouvez nous écrire via la <a href="/contact">page contact</a>.</p>
+<!--/lang-->
+<!--lang:en-->
+      <h2>Website publisher</h2>
+      <p>This website is published by <strong>{{settings.legalName}}</strong>, {{settings.legalForm}}.</p>
+      <ul>
+        <li>Registered office: {{settings.address}}</li>
+        <li>SIRET: {{settings.siret}}</li>
+        <li>EU VAT number: {{settings.vatNumber}}</li>
+        <li>Phone: {{settings.phone}}</li>
+        <li>Email: {{settings.email}}</li>
+        <li>Publication director: {{settings.director}}</li>
+      </ul>
+      <h2>Hosting</h2>
+      <p>{{settings.host}}</p>
+      <h2>Intellectual property</h2>
+      <p>All content on this website (texts, logo, photos, videos, graphics) belongs to {{settings.legalName}} or is used with permission. Any full or partial reproduction without prior consent is prohibited.</p>
+      <h2>Vehicle information</h2>
+      <p>Vehicle photos, videos and descriptions are given for information only. Features, prices and availability may change; only the commercial offer confirmed by {{settings.legalName}} is binding.</p>
+      <h2>Contact</h2>
+      <p>For any question about this website, write to us through the <a href="/contact">contact page</a>.</p>
+<!--/lang-->
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

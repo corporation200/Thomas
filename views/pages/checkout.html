@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<meta name="robots" content="noindex">
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 container-x py-gutter-xl w-full">
+  <div class="mb-gutter-xl">
+    <a id="back-link" href="/vehicules" class="inline-flex items-center gap-1 text-label-sm text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span><span id="back-label"></span></a>
+    <span class="eyebrow mt-gutter-md block">{{t.co.eyebrow}}</span>
+    <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split>{{t.co.title}}</h1>
+  </div>
+
+  <!-- Progression -->
+  <ol id="steps-nav" class="grid grid-cols-4 gap-2 mb-gutter-xl" aria-label="Progression">
+    <li data-step-ind="1" class="flex flex-col gap-2"><div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-rouge-vif w-0 transition-all duration-slow ease-out"></div></div><span class="text-label-sm text-on-surface-variant hidden sm:flex items-center gap-1.5"><span class="font-mono">01</span>{{t.co.step1}}</span></li>
+    <li data-step-ind="2" class="flex flex-col gap-2"><div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-rouge-vif w-0 transition-all duration-slow ease-out"></div></div><span class="text-label-sm text-on-surface-variant hidden sm:flex items-center gap-1.5"><span class="font-mono">02</span>{{t.co.step2}}</span></li>
+    <li data-step-ind="3" class="flex flex-col gap-2"><div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-rouge-vif w-0 transition-all duration-slow ease-out"></div></div><span class="text-label-sm text-on-surface-variant hidden sm:flex items-center gap-1.5"><span class="font-mono">03</span>{{t.co.step3}}</span></li>
+    <li data-step-ind="4" class="flex flex-col gap-2"><div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-rouge-vif w-0 transition-all duration-slow ease-out"></div></div><span class="text-label-sm text-on-surface-variant hidden sm:flex items-center gap-1.5"><span class="font-mono">04</span>{{t.co.step4}}</span></li>
+  </ol>
+
+  <div id="unavailable" class="hidden card p-gutter-xl text-center flex-col items-center gap-gutter-md">
+    <p class="text-title-lg text-on-surface">{{t.co.unavailable}}</p>
+    <a href="/vehicules" class="btn-primary">{{t.v.back}}</a>
+  </div>
+
+  <div id="checkout" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <form id="order-form" class="lg:col-span-7 flex flex-col gap-gutter-lg" novalidate>
+      <!-- Étape 1 -->
+      <section data-step="1" class="card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">{{t.co.step1}}</h2>
+        <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.name}} *</span><input name="name" required autocomplete="name" placeholder="{{t.form.namePh}}" class="field"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.email}} *</span><input name="email" type="email" required autocomplete="email" class="field"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.phone}} *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+33 6 00 00 00 00" class="field"></label>
+        </div>
+        <label class="flex flex-col gap-1.5"><span class="field-label">{{t.co.address}}</span><input name="address" autocomplete="street-address" class="field"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.co.zip}}</span><input name="zip" autocomplete="postal-code" class="field"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.co.city}}</span><input name="city" autocomplete="address-level2" class="field"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.country}} *</span><input name="country" required autocomplete="country-name" placeholder="France" class="field"></label>
+        </div>
+      </section>
+
+      <!-- Étape 2 -->
+      <section data-step="2" class="hidden card p-gutter-lg sm:p-gutter-xl flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">{{t.co.delivery.t}}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="option-card">
+            <input type="radio" name="deliveryMode" value="home" class="sr-only" checked>
+            <div class="flex items-start justify-between gap-3">
+              <span class="w-11 h-11 rounded-lg bg-primary/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">local_shipping</span></span>
+              <span class="option-dot"></span>
+            </div>
+            <p class="text-title-md text-on-surface mt-3">{{t.co.delivery.home}}</p>
+            <p class="text-body-md text-on-surface-variant mt-1">{{t.co.delivery.homeD}}</p>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="deliveryMode" value="pickup" class="sr-only">
+            <div class="flex items-start justify-between gap-3">
+              <span class="w-11 h-11 rounded-lg bg-primary/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">storefront</span></span>
+              <span class="option-dot"></span>
+            </div>
+            <p class="text-title-md text-on-surface mt-3">{{t.co.delivery.pickup}}</p>
+            <p class="text-body-md text-on-surface-variant mt-1">{{t.co.delivery.pickupD}}</p>
+          </label>
+        </div>
+        <div id="delivery-address" class="flex flex-col gap-gutter-md animate-fade-up">
+          <p class="field-label">{{t.co.delivery.address}}</p>
+          <input name="dAddress" placeholder="{{t.co.address}} *" class="field">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <input name="dZip" placeholder="{{t.co.zip}}" class="field">
+            <input name="dCity" placeholder="{{t.co.city}} *" class="field">
+            <input name="dCountry" placeholder="{{t.form.country}} *" class="field">
+          </div>
+        </div>
+        <label class="flex flex-col gap-1.5"><span class="field-label">{{t.co.notes}}</span><textarea name="notes" rows="3" placeholder="{{t.co.notesPh}}" class="field"></textarea></label>
+      </section>
+
+      <!-- Étape 3 -->
+      <section data-step="3" class="hidden card p-gutter-lg sm:p-gutter-xl flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">{{t.co.payment.t}}</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <label class="option-card">
+            <input type="radio" name="payMode" value="deposit" class="sr-only" checked>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-11 h-11 shrink-0 rounded-lg bg-primary/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">savings</span></span>
+              <div class="flex-1"><p class="text-title-md text-on-surface">{{t.pay.deposit.t}}</p><p class="text-body-md text-on-surface-variant mt-1">{{t.pay.deposit.d}}</p></div>
+              <span class="option-dot"></span>
+            </div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="payMode" value="installments" class="sr-only">
+            <span class="absolute -top-2.5 right-gutter-lg badge-red">{{t.pay.badge.popular}}</span>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-11 h-11 shrink-0 rounded-lg bg-primary/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">calendar_month</span></span>
+              <div class="flex-1"><p class="text-title-md text-on-surface">{{t.pay.installments.t}}</p><p class="text-body-md text-on-surface-variant mt-1">{{t.pay.installments.d}}</p></div>
+              <span class="option-dot"></span>
+            </div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="payMode" value="delivery_first" class="sr-only">
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-11 h-11 shrink-0 rounded-lg bg-primary/15 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">local_shipping</span></span>
+              <div class="flex-1"><p class="text-title-md text-on-surface">{{t.pay.delivery.t}}</p><p class="text-body-md text-on-surface-variant mt-1">{{t.pay.delivery.d}}</p></div>
+              <span class="option-dot"></span>
+            </div>
+          </label>
+        </div>
+
+        <div id="deposit-box" class="rounded-lg bg-surface-container-high p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="field-label">{{t.co.pay.depositPct}}</span>
+            <span class="font-mono text-title-lg text-on-surface tabular-nums"><span id="pct-label">10</span> % · <span id="deposit-amount" class="text-rouge-vif"></span></span>
+          </div>
+          <input type="range" id="pct" name="depositPct" class="range" min="10" max="30" step="1" value="10">
+          <div class="flex justify-between text-label-sm text-on-surface-variant"><span id="pct-min">10 %</span><span id="pct-max">30 %</span></div>
+          <div id="installments-box" class="hidden flex-col gap-2">
+            <span class="field-label">{{t.co.pay.installCount}}</span>
+            <div id="inst-options" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <p id="delivery-note" class="hidden p-3 rounded-md bg-warning/10 border border-warning/40 text-body-md text-on-surface">{{t.co.pay.deliveryNote}}</p>
+      </section>
+
+      <!-- Étape 4 -->
+      <section data-step="4" class="hidden card p-gutter-lg sm:p-gutter-xl flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-on-surface">{{t.co.recap.t}}</h2>
+        <div id="recap" class="flex flex-col gap-gutter-md"></div>
+        <p class="text-label-sm text-on-surface-variant flex gap-1.5"><span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>{{t.co.recap.feesNote}}</p>
+        <label class="flex items-start gap-2 text-body-md text-on-surface"><input type="checkbox" name="acceptCgv" class="check mt-1"><span>{{t.co.accept}} <a href="/cgv" target="_blank" class="underline text-rouge-vif">{{t.co.cgv}}</a>.</span></label>
+      </section>
+
+      <p id="form-error" class="hidden p-3 rounded-md bg-error/15 border border-error text-body-md text-on-surface" role="alert"></p>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" id="prev" class="btn-secondary invisible"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>{{t.co.back}}</button>
+        <button type="button" id="next" class="btn-primary px-gutter-xl">{{t.co.next}}<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+        <button type="submit" id="submit" class="hidden btn-primary px-gutter-xl py-3.5 shadow-glow"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>{{t.co.confirm}}</button>
+      </div>
+      <p class="text-label-sm text-on-surface-variant text-center flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">forum</span>{{t.co.secure}}</p>
+    </form>
+
+    <!-- Résumé -->
+    <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-md" data-reveal="right">
+      <div class="card overflow-hidden">
+        <div id="sum-media" class="aspect-[16/9] bg-surface-container-high"></div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <p class="text-label-sm text-on-surface-variant">{{t.co.summary}}</p>
+            <p id="sum-name" class="text-title-lg text-on-surface mt-1"></p>
+            <p id="sum-meta" class="text-body-md text-on-surface-variant"></p>
+          </div>
+          <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
+            <span class="text-body-md text-on-surface-variant">{{t.co.recap.total}}</span>
+            <span id="sum-price" class="font-mono text-headline-sm text-on-surface tabular-nums"></span>
+          </div>
+          <div>
+            <p class="text-label-lg text-on-surface mb-2">{{t.co.recap.schedule}}</p>
+            <ul id="sum-schedule" class="flex flex-col gap-1.5"></ul>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{{> footer}}
+<script>
+(async function () {
+  const { esc, t, price } = TM;
+  const $ = (id) => document.getElementById(id);
+  const form = $('order-form');
+  const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());
+  let v, site;
+  try { [{ vehicle: v }, site] = await Promise.all([TM.api('/api/vehicles/' + encodeURIComponent(slug)), TM.site()]); }
+  catch (e) { location.href = '/vehicules'; return; }
+
+  $('back-link').href = '/vehicules/' + encodeURIComponent(v.slug);
+  $('back-label').textContent = `${v.brand} ${v.model}`;
+  if (v.status !== 'published') { $('checkout').classList.add('hidden'); $('steps-nav').classList.add('hidden'); $('unavailable').classList.replace('hidden', 'flex'); return; }
+
+  // Résumé véhicule
+  $('sum-media').innerHTML = v.cover ? `<img src="${esc(v.cover)}" alt="" class="w-full h-full object-cover">` : TM.placeholder();
+  $('sum-name').textContent = `${v.brand} ${v.model}`;
+  $('sum-meta').textContent = [v.year, TM.cond(v.condition), TM.km(v.mileage), TM.fuel(v.fuel)].filter(Boolean).join(' • ');
+  $('sum-price').textContent = price(v.price);
+
+  // Paramètres de paiement
+  const S = site.settings;
+  const pct = $('pct');
+  pct.min = S.depositMin; pct.max = S.depositMax; pct.value = S.depositMin;
+  $('pct-min').textContent = S.depositMin + ' %'; $('pct-max').textContent = S.depositMax + ' %';
+  const instChoices = [2, 3, 4, 6, 9, 12, 18, 24, 36, 48, 60].filter((n) => n <= S.maxInstallments);
+  let installments = instChoices.includes(6) ? 6 : instChoices[instChoices.length - 1];
+  $('inst-options').innerHTML = instChoices.map((n) => `<button type="button" data-n="${n}" class="inst px-3.5 py-2 rounded-md border border-outline-variant text-label-lg tabular-nums transition-all hover:border-rouge-vif">${n} ${esc(t('co.pay.months'))}</button>`).join('');
+  $('inst-options').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { installments = Number(b.dataset.n); update(); } });
+
+  function schedule() {
+    const mode = form.payMode.value;
+    const total = v.price;
+    if (mode === 'delivery_first') return [{ label: t('sch.onDelivery'), when: t('sch.atDelivery'), amount: total }];
+    const p = Number(pct.value); const dep = Math.round(total * p / 100); const rest = total - dep;
+    const lines = [{ label: t('sch.deposit', { pct: p }), when: t('sch.atOrder'), amount: dep, now: true }];
+    if (mode === 'deposit') lines.push({ label: t('sch.balance'), when: t('sch.atDelivery'), amount: rest });
+    else {
+      const each = Math.floor(rest / installments);
+      for (let i = 1; i <= installments; i++) lines.push({ label: t('sch.installment', { n: i, total: installments }), when: t('sch.month', { n: i }), amount: i === installments ? rest - each * (installments - 1) : each });
+    }
+    return lines;
+  }
+
+  function scheduleHTML(lines, compact) {
+    const shown = compact && lines.length > 5 ? [...lines.slice(0, 3), { more: lines.length - 4 }, lines[lines.length - 1]] : lines;
+    return shown.map((l) => l.more
+      ? `<li class="text-center text-label-sm text-on-surface-variant">⋯ ${l.more} ⋯</li>`
+      : `<li class="flex items-center justify-between gap-3 px-3 py-2 rounded-md ${l.now ? 'bg-primary/10 border border-rouge-vif/40' : 'bg-surface-container-high'} animate-fade-in">
+           <span class="flex flex-col"><span class="text-label-lg text-on-surface">${esc(l.label)}</span><span class="text-label-sm text-on-surface-variant">${esc(l.when)}</span></span>
+           <span class="font-mono text-title-md tabular-nums ${l.now ? 'text-rouge-vif' : 'text-on-surface'}">${price(l.amount)}</span>
+         </li>`).join('');
+  }
+
+  function update() {
+    const mode = form.payMode.value;
+    $('pct-label').textContent = pct.value;
+    const span = Number(pct.max) - Number(pct.min);
+    pct.style.setProperty('--p', (span ? ((pct.value - pct.min) / span) * 100 : 100) + '%');
+    $('deposit-amount').textContent = price(Math.round(v.price * pct.value / 100));
+    $('deposit-box').classList.toggle('hidden', mode === 'delivery_first');
+    $('installments-box').classList.toggle('hidden', mode !== 'installments');
+    $('installments-box').classList.toggle('flex', mode === 'installments');
+    $('delivery-note').classList.toggle('hidden', mode !== 'delivery_first');
+    document.querySelectorAll('.inst').forEach((b) => {
+      const on = Number(b.dataset.n) === installments;
+      b.classList.toggle('bg-primary', on); b.classList.toggle('text-snow', on); b.classList.toggle('border-primary', on);
+    });
+    const home = form.deliveryMode.value === 'home';
+    $('delivery-address').classList.toggle('hidden', !home);
+    $('sum-schedule').innerHTML = scheduleHTML(schedule(), true);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  // Préremplissage de l'adresse de livraison depuis l'étape 1
+  const prefill = () => {
+    if (!form.dAddress.value) form.dAddress.value = form.address.value;
+    if (!form.dZip.value) form.dZip.value = form.zip.value;
+    if (!form.dCity.value) form.dCity.value = form.city.value;
+    if (!form.dCountry.value) form.dCountry.value = form.country.value;
+  };
+
+  // Navigation entre étapes
+  let step = 1;
+  const required = {
+    1: ['name', 'email', 'phone', 'country'],
+    2: () => (form.deliveryMode.value === 'home' ? ['dAddress', 'dCity', 'dCountry'] : []),
+    3: [], 4: [],
+  };
+  function validate(n) {
+    const names = typeof required[n] === 'function' ? required[n]() : required[n];
+    let ok = true;
+    for (const name of names) {
+      const el = form[name];
+      const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+      el.classList.toggle('!border-error', bad);
+      if (bad && ok) { el.focus(); el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
+      if (bad) ok = false;
+    }
+    return ok;
+  }
+  function go(n) {
+    $('form-error').classList.add('hidden');
+    document.querySelectorAll('[data-step]').forEach((s) => {
+      const on = Number(s.dataset.step) === n;
+      s.classList.toggle('hidden', !on); s.classList.toggle('flex', on);
+      if (on) { s.classList.remove('animate-slide-in-right'); void s.offsetWidth; s.classList.add('animate-slide-in-right'); }
+    });
+    document.querySelectorAll('[data-step-ind]').forEach((li) => {
+      const i = Number(li.dataset.stepInd);
+      li.querySelector('div > div').style.width = i < n ? '100%' : i === n ? '50%' : '0';
+      li.querySelector('span').classList.toggle('text-on-surface', i <= n);
+    });
+    $('prev').classList.toggle('invisible', n === 1);
+    $('next').classList.toggle('hidden', n === 4);
+    $('submit').classList.toggle('hidden', n !== 4);
+    if (n === 2) prefill();
+    if (n === 4) renderRecap();
+    step = n;
+    update();
+    window.scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 140), behavior: TM.reduceMotion ? 'auto' : 'smooth' });
+  }
+  $('next').onclick = () => { if (validate(step)) go(step + 1); };
+  $('prev').onclick = () => go(step - 1);
+
+  function renderRecap() {
+    const f = form;
+    const home = f.deliveryMode.value === 'home';
+    const block = (title, body, back) => `
+      <div class="rounded-lg border border-outline-variant p-gutter-md">
+        <div class="flex items-center justify-between mb-2"><p class="text-label-lg text-on-surface">${esc(title)}</p><button type="button" data-goto="${back}" class="text-label-sm text-rouge-vif hover:underline">${esc(t('co.edit'))}</button></div>
+        <div class="text-body-md text-on-surface-variant">${body}</div>
+      </div>`;
+    $('recap').innerHTML =
+      block(t('co.recap.vehicle'), `<span class="text-on-surface">${esc(v.brand + ' ' + v.model)}</span> (${v.year}) — <span class="font-mono text-on-surface">${price(v.price)}</span>`, 0) +
+      block(t('co.recap.client'), [f.name.value, f.email.value, f.phone.value, [f.address.value, f.zip.value, f.city.value, f.country.value].filter(Boolean).join(', ')].map(esc).join('<br>'), 1) +
+      block(t('co.recap.delivery'), home ? `${esc(t('delivery.home'))}<br>${esc([f.dAddress.value, f.dZip.value, f.dCity.value, f.dCountry.value].filter(Boolean).join(', '))}` : esc(t('delivery.pickup')), 2) +
+      block(t('co.recap.payment'), `<p class="text-on-surface mb-2">${esc(t('paymode.' + f.payMode.value))}</p><ul class="flex flex-col gap-1.5">${scheduleHTML(schedule(), false)}</ul>`, 3);
+    $('recap').querySelectorAll('[data-goto]').forEach((b) => b.onclick = () => (Number(b.dataset.goto) ? go(Number(b.dataset.goto)) : (location.href = $('back-link').href)));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form;
+    if (!f.acceptCgv.checked) {
+      $('form-error').textContent = TM.lang === 'en' ? 'Please accept the terms of sale.' : "Merci d'accepter les conditions générales de vente.";
+      $('form-error').classList.remove('hidden'); return;
+    }
+    const btn = $('submit'); const label = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = `<span class="material-symbols-outlined animate-spin" aria-hidden="true">progress_activity</span>${esc(t('co.confirming'))}`;
+    try {
+      const res = await TM.api('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          vehicleId: v.id,
+          customer: { name: f.name.value, email: f.email.value, phone: f.phone.value, country: f.country.value, city: f.city.value, address: f.address.value, zip: f.zip.value },
+          delivery: { mode: f.deliveryMode.value, address: f.dAddress.value, city: f.dCity.value, zip: f.dZip.value, country: f.dCountry.value },
+          notes: f.notes.value,
+          payment: { mode: f.payMode.value, depositPct: Number(pct.value), installments },
+          acceptCgv: true,
+        }),
+      });
+      TM.saveOrder(res.token);
+      document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
+      setTimeout(() => { location.href = '/commande/' + res.token + '?nouvelle=1'; }, 300);
+    } catch (err) {
+      $('form-error').textContent = err.message; $('form-error').classList.remove('hidden');
+      btn.disabled = false; btn.innerHTML = label;
+    }
+  });
+
+  go(1);
+})();
+</script>
+</body>
+</html>

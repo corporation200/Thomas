@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 relative overflow-hidden">
+  <div class="absolute inset-x-0 top-0 h-[480px] bg-grid opacity-60 pointer-events-none [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+  <div class="relative container-x py-section-sm w-full">
+    <div class="mb-gutter-xl max-w-3xl">
+      <span class="eyebrow" data-reveal="up">{{t.contact.eyebrow}}</span>
+      <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split>{{t.contact.title}}</h1>
+      <p class="text-body-lg text-on-surface-variant mt-3" data-reveal="up">{{t.contact.sub}}</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-7 card p-gutter-lg sm:p-gutter-xl" data-reveal="left">
+        <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-md">{{t.contact.formTitle}}</h2>
+        <form id="contact-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.name}} *</span><input name="name" type="text" required autocomplete="name" placeholder="{{t.form.namePh}}" class="field"></label>
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.email}} *</span><input name="email" type="email" required autocomplete="email" class="field"></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.phone}} *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+33 6 00 00 00 00" class="field"></label>
+            <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.country}} *</span><input name="country" type="text" required autocomplete="country-name" placeholder="{{t.form.countryPh}}" class="field"></label>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="field-label">{{t.form.subject}} *</span>
+            <select name="subject" id="subject" required class="field">
+              <option value="">{{t.form.subjectPh}}</option>
+              <option value="{{t.subj.vehicle}}">{{t.subj.vehicle}}</option>
+              <option value="{{t.subj.search}}" data-preset="recherche">{{t.subj.search}}</option>
+              <option value="{{t.subj.delivery}}" data-preset="livraison">{{t.subj.delivery}}</option>
+              <option value="{{t.subj.finance}}" data-preset="financement">{{t.subj.finance}}</option>
+              <option value="{{t.subj.tradein}}">{{t.subj.tradein}}</option>
+              <option value="{{t.subj.other}}">{{t.subj.other}}</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">{{t.form.message}} *</span><textarea name="message" rows="5" required placeholder="{{t.form.messagePh}}" class="field"></textarea></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+          <label class="flex items-start gap-2.5 text-label-sm text-on-surface-variant cursor-pointer">
+            <input type="checkbox" required class="check mt-0.5">
+            <span>{{t.form.consent}} (<a href="/confidentialite" class="underline hover:text-rouge-vif">{{t.form.privacy}}</a>).</span>
+          </label>
+          <button type="submit" class="btn-primary self-start px-gutter-xl py-3.5">{{t.contact.send}}<span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span></button>
+          <div data-form-error class="hidden p-3 rounded bg-error/15 border border-error text-body-md text-on-surface" role="alert"></div>
+          <div data-form-success tabindex="-1" class="hidden [&:not(.hidden)]:flex p-gutter-md rounded-lg bg-success/15 border border-success items-center gap-3 text-body-md text-on-surface" role="status">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-success text-snow inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">check</span></span>
+            <span><strong class="block">{{t.contact.successT}}</strong>{{t.form.contactSuccess}}</span>
+          </div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg" data-reveal="right">
+        <div class="card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">{{t.contact.direct}}</h2>
+          <ul class="flex flex-col gap-2 text-body-md text-on-surface-variant" data-stagger>
+            <li data-reveal="up"><div class="flex items-start gap-3 p-3 -mx-3 rounded-lg hover:bg-surface-container-high transition-colors">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+              <div><p class="text-label-lg text-on-surface">{{t.contact.address}}</p><p>{{settings.address}}</p></div></div></li>
+            <li data-reveal="up"><a href="{{settings.phoneHref}}" class="flex items-start gap-3 p-3 -mx-3 rounded-lg hover:bg-surface-container-high transition-colors group">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center group-hover:animate-bounce-soft"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+              <div><p class="text-label-lg text-on-surface">{{t.contact.phone}}</p><p>{{settings.phone}}</p></div></a></li>
+            <li data-reveal="up"><a href="mailto:{{settings.email}}" class="flex items-start gap-3 p-3 -mx-3 rounded-lg hover:bg-surface-container-high transition-colors group">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center group-hover:animate-bounce-soft"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
+              <div class="min-w-0"><p class="text-label-lg text-on-surface">{{t.contact.email}}</p><p class="break-all">{{settings.email}}</p></div></a></li>
+            <li data-reveal="up"><div class="flex items-start gap-3 p-3 -mx-3 rounded-lg hover:bg-surface-container-high transition-colors">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-primary/10 text-rouge-vif inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">schedule</span></span>
+              <div><p class="text-label-lg text-on-surface">{{t.contact.hours}}</p><p>{{settings.hours}}</p></div></div></li>
+          </ul>
+          <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn bg-success text-snow hover:brightness-110 w-full py-3.5 relative isolate">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span><span>{{t.contact.whatsapp}}</span>
+          </a>
+        </div>
+        <a id="map" href="#" target="_blank" rel="noopener" data-address="{{settings.address}}" class="card card-hover relative overflow-hidden h-40 flex items-end p-gutter-lg group" data-reveal="up">
+          <div class="absolute inset-0 bg-grid opacity-70"></div>
+          <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-primary text-snow inline-flex items-center justify-center animate-pulse-ring isolate group-hover:scale-110 transition-transform"><span class="material-symbols-outlined icon-fill" aria-hidden="true">location_on</span></span>
+          <span class="relative text-label-lg text-on-surface inline-flex items-center gap-1">{{t.contact.mapT}}<span class="material-symbols-outlined text-title-md group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_outward</span></span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</main>
+
+{{> footer}}
+<script>
+  (function () {
+    const objet = new URLSearchParams(location.search).get('objet');
+    const opt = objet && document.querySelector(`#subject option[data-preset="${CSS.escape(objet)}"]`);
+    if (opt) opt.selected = true;
+    TM.bindInquiryForm(document.getElementById('contact-form'));
+    const map = document.getElementById('map');
+    if (map.dataset.address) map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(map.dataset.address);
+    else map.remove();
+  })();
+</script>
+</body>
+</html>

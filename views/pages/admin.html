@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{> head}}
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="min-h-screen flex bg-surface">
+<div class="fixed top-0 inset-x-0 h-0.5 z-[80] pointer-events-none"><div id="loadbar" class="h-full bg-rouge-vif w-0 opacity-0 transition-all duration-500 ease-out shadow-glow"></div></div>
+
+<!-- Barre latérale -->
+<aside class="w-[264px] bg-surface-container-low border-r border-outline-variant p-gutter-md hidden lg:flex flex-col justify-between h-screen sticky top-0 shrink-0">
+  <div class="flex flex-col gap-gutter-lg">
+    <a href="/admin" class="flex items-center gap-3 px-2 py-2 group">
+      <img src="/assets/logo-square.jpg" alt="" class="w-11 h-11 object-cover rounded-xl border border-outline-variant group-hover:rotate-[-6deg] transition-transform duration-500">
+      <div>
+        <p class="font-headline text-title-md text-on-surface leading-tight">THOMAS <span class="text-rouge-vif">MOBILITY</span></p>
+        <p class="text-label-sm text-on-surface-variant">Administration</p>
+      </div>
+    </a>
+    <nav class="flex flex-col gap-1 pl-3" aria-label="Navigation administration" id="nav-desktop">
+      <button type="button" data-tab="overview" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">space_dashboard</span><span class="flex-1">Tableau de bord</span></button>
+      <button type="button" data-tab="vehicles" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span><span class="flex-1">Véhicules</span><span data-nav-count="vehicles" class="text-label-sm text-on-surface-variant tabular-nums"></span></button>
+      <button type="button" data-tab="orders" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span><span class="flex-1">Commandes</span><span data-nav-count="orders" class="count-dot hidden"></span></button>
+      <button type="button" data-tab="inquiries" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span><span class="flex-1">Demandes</span><span data-nav-count="inquiries" class="count-dot hidden"></span></button>
+      <button type="button" data-tab="categories" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span class="flex-1">Catégories &amp; avis</span></button>
+      <button type="button" data-tab="content" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span><span class="flex-1">Contenu &amp; réglages</span></button>
+    </nav>
+  </div>
+  <div class="flex flex-col gap-1 border-t border-outline-variant pt-gutter-md">
+    <a href="/" target="_blank" class="admin-tab"><span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>Voir le site</a>
+    <button type="button" data-theme-toggle class="admin-tab"><span class="material-symbols-outlined text-title-md transition-transform duration-700" data-theme-icon aria-hidden="true">dark_mode</span>Thème clair / sombre</button>
+    <button type="button" data-logout class="admin-tab hover:!text-error"><span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Se déconnecter</button>
+  </div>
+</aside>
+
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="sticky top-0 z-30 glass !border-x-0 !border-t-0">
+    <div class="h-16 px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="/assets/logo-square.jpg" alt="" class="lg:hidden w-9 h-9 rounded-lg object-cover border border-outline-variant">
+        <h1 id="page-title" class="font-headline text-headline-sm text-on-surface truncate">Tableau de bord</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="refresh" class="btn-icon" title="Actualiser" aria-label="Actualiser"><span class="material-symbols-outlined" aria-hidden="true">refresh</span></button>
+        <button type="button" data-theme-toggle class="btn-icon lg:hidden" aria-label="Changer de thème"><span class="material-symbols-outlined transition-transform duration-700" data-theme-icon aria-hidden="true">dark_mode</span></button>
+        <button type="button" data-add-vehicle class="btn-primary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span><span class="hidden sm:inline">Ajouter un véhicule</span></button>
+        <button type="button" data-logout class="btn-icon lg:hidden" aria-label="Se déconnecter"><span class="material-symbols-outlined" aria-hidden="true">logout</span></button>
+      </div>
+    </div>
+    <nav class="lg:hidden flex gap-1.5 overflow-x-auto no-scrollbar px-gutter-md pb-2.5" aria-label="Navigation administration mobile" id="nav-mobile">
+      <button type="button" data-tab="overview" class="admin-tab-m">Tableau de bord</button>
+      <button type="button" data-tab="vehicles" class="admin-tab-m">Véhicules</button>
+      <button type="button" data-tab="orders" class="admin-tab-m">Commandes <span data-nav-count="orders" class="count-dot hidden ml-1"></span></button>
+      <button type="button" data-tab="inquiries" class="admin-tab-m">Demandes <span data-nav-count="inquiries" class="count-dot hidden ml-1"></span></button>
+      <button type="button" data-tab="categories" class="admin-tab-m">Catégories &amp; avis</button>
+      <button type="button" data-tab="content" class="admin-tab-m">Réglages</button>
+    </nav>
+  </header>
+
+  <main class="flex-1 p-gutter-md sm:p-gutter-lg xl:p-gutter-xl flex flex-col gap-gutter-xl w-full max-w-[1500px] mx-auto">
+    <div id="default-pw-warning" class="hidden p-gutter-md rounded-lg bg-warning/15 border border-warning/60 text-body-md text-on-surface items-center gap-3 animate-fade-up">
+      <span class="material-symbols-outlined text-warning" aria-hidden="true">warning</span>
+      <span class="flex-1">Vous utilisez le mot de passe par défaut. Changez-le dès maintenant.</span>
+      <button type="button" class="btn-secondary btn-sm" data-goto="content">Changer</button>
+    </div>
+
+    <!-- ============================ Tableau de bord ============================ -->
+    <section data-panel="overview" class="flex flex-col gap-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <p id="today" class="text-label-sm text-on-surface-variant uppercase tracking-widest"></p>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-1" id="hello">Bonjour 👋</h2>
+        </div>
+        <div class="flex gap-gutter-sm">
+          <button type="button" class="btn-secondary btn-sm" data-goto="orders"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>Commandes</button>
+          <button type="button" class="btn-primary btn-sm" data-add-vehicle><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Véhicule</button>
+        </div>
+      </div>
+      <div id="stats" class="grid grid-cols-2 xl:grid-cols-4 gap-gutter-md sm:gap-gutter-lg"></div>
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
+        <div class="card p-gutter-lg xl:col-span-1 flex flex-col gap-gutter-md" data-reveal="up">
+          <div class="flex items-center justify-between"><h3 class="text-title-lg text-on-surface">Visites</h3><span class="text-label-sm text-on-surface-variant">6 derniers mois</span></div>
+          <div id="visits-chart" class="h-48 flex items-end gap-2"></div>
+          <div class="pt-gutter-md border-t border-outline-variant">
+            <div class="flex items-center justify-between mb-2"><h3 class="text-title-md text-on-surface">Encaissements</h3><span id="cash-pct" class="text-label-sm text-success font-semibold"></span></div>
+            <div class="h-3 rounded-full bg-surface-container-highest overflow-hidden"><div id="cash-bar" class="h-full rounded-full bg-gradient-to-r from-success to-[#4ade80] w-0 transition-all duration-[1400ms] ease-out"></div></div>
+            <div class="flex justify-between text-label-sm text-on-surface-variant mt-2"><span>Encaissé <b id="cash-in" class="text-on-surface font-mono"></b></span><span>Reste <b id="cash-left" class="text-on-surface font-mono"></b></span></div>
+          </div>
+        </div>
+        <div class="card xl:col-span-2 overflow-hidden" data-reveal="up" style="--i:1">
+          <div class="p-gutter-lg flex items-center justify-between border-b border-outline-variant">
+            <h3 class="text-title-lg text-on-surface">Dernières commandes</h3>
+            <button type="button" class="text-label-lg text-rouge-vif inline-flex items-center gap-1 hover:gap-2 transition-all" data-goto="orders">Tout voir<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+          </div>
+          <div id="recent-orders" class="divide-y divide-outline-variant"></div>
+        </div>
+      </div>
+      <div class="card overflow-hidden" data-reveal="up">
+        <div class="p-gutter-lg flex items-center justify-between border-b border-outline-variant">
+          <h3 class="text-title-lg text-on-surface">Dernières demandes</h3>
+          <button type="button" class="text-label-lg text-rouge-vif inline-flex items-center gap-1 hover:gap-2 transition-all" data-goto="inquiries">Tout voir<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+        </div>
+        <div id="recent-inquiries" class="divide-y divide-outline-variant"></div>
+      </div>
+    </section>
+
+    <!-- ================================ Véhicules ================================ -->
+    <section data-panel="vehicles" class="hidden flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap gap-1.5" id="veh-chips"></div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+            <input id="veh-search" type="search" placeholder="Marque, modèle…" aria-label="Rechercher un véhicule" class="field py-2 pl-10 w-full sm:w-60"></label>
+          <select id="veh-cat" aria-label="Filtrer par catégorie" class="field py-2 w-auto"></select>
+          <div class="flex rounded-md border border-outline-variant overflow-hidden" role="group" aria-label="Affichage">
+            <button type="button" data-view="grid" class="w-10 h-10 inline-flex items-center justify-center" aria-label="Grille"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span></button>
+            <button type="button" data-view="list" class="w-10 h-10 inline-flex items-center justify-center" aria-label="Liste"><span class="material-symbols-outlined" aria-hidden="true">view_list</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="vehicles-list"></div>
+    </section>
+
+    <!-- ================================ Commandes ================================ -->
+    <section data-panel="orders" class="hidden flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap gap-1.5" id="ord-chips"></div>
+        <label class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input id="ord-search" type="search" placeholder="N°, client, véhicule…" aria-label="Rechercher une commande" class="field py-2 pl-10 w-full sm:w-64"></label>
+      </div>
+      <div id="orders-list" class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md"></div>
+    </section>
+
+    <!-- ================================ Demandes ================================ -->
+    <section data-panel="inquiries" class="hidden flex-col gap-gutter-lg">
+      <div class="flex flex-wrap gap-1.5" id="inq-chips"></div>
+      <div id="inquiries-list" class="flex flex-col gap-gutter-md"></div>
+    </section>
+
+    <!-- =========================== Catégories & avis =========================== -->
+    <section data-panel="categories" class="hidden flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div><h2 class="font-headline text-headline-sm text-on-surface">Catégories</h2><p class="text-body-md text-on-surface-variant">Affichées sur l'accueil, dans les filtres et le menu.</p></div>
+          <button type="button" id="add-category" class="btn-secondary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Catégorie</button>
+        </div>
+        <div id="categories-list" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-gutter-md"></div>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div><h2 class="font-headline text-headline-sm text-on-surface">Avis clients</h2><p class="text-body-md text-on-surface-variant">Publiez uniquement de vrais avis, avec l'accord du client.</p></div>
+          <button type="button" id="add-testimonial" class="btn-secondary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Avis</button>
+        </div>
+        <div id="testimonials-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md"></div>
+      </div>
+    </section>
+
+    <!-- =========================== Contenu & réglages =========================== -->
+    <section data-panel="content" class="hidden flex-col gap-gutter-lg max-w-4xl">
+      <form id="settings-form" class="flex flex-col gap-gutter-lg"></form>
+      <form id="password-form" class="card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">key</span>Mot de passe administrateur</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5"><span class="field-label">Mot de passe actuel</span><input name="current" type="password" required autocomplete="current-password" class="field"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">Nouveau mot de passe</span><input name="next" id="pw-next" type="password" required minlength="10" autocomplete="new-password" class="field"><span class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden mt-1"><span id="pw-meter" class="block h-full w-0 rounded-full transition-all duration-500"></span></span><span id="pw-hint" class="field-label-sm">10 caractères minimum, avec au moins une lettre et un chiffre.</span></label>
+        </div>
+        <button type="submit" class="btn-primary self-start">Changer le mot de passe</button>
+      </form>
+      <div class="card p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">devices</span>Sessions ouvertes</h2>
+          <p class="text-body-md text-on-surface-variant mt-1">Un doute (ordinateur partagé, téléphone perdu) ? Déconnectez tous les autres appareils connectés à l'administration.</p>
+        </div>
+        <button type="button" id="logout-all" class="btn-secondary shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Déconnecter les autres appareils</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- =============================== Fiche véhicule =============================== -->
+<dialog id="vehicle-modal" class="modal max-w-5xl" aria-labelledby="vm-title">
+  <form id="vehicle-form" class="modal-panel" novalidate>
+    <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+      <div><h2 id="vm-title" class="font-headline text-headline-sm text-on-surface">Ajouter un véhicule</h2><p class="text-label-sm text-on-surface-variant">Les champs marqués * sont obligatoires.</p></div>
+      <button type="button" class="btn-icon" data-close aria-label="Fermer"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </header>
+    <nav class="px-gutter-lg pt-gutter-md flex gap-1.5 overflow-x-auto no-scrollbar" id="vm-tabs">
+      <button type="button" data-vtab="general" class="admin-tab-m is-active">1. Général</button>
+      <button type="button" data-vtab="media" class="admin-tab-m">2. Photos &amp; vidéos <span id="vm-media-count" class="count-dot ml-1 hidden"></span></button>
+      <button type="button" data-vtab="specs" class="admin-tab-m">3. Caractéristiques</button>
+      <button type="button" data-vtab="text" class="admin-tab-m">4. Description &amp; équipements</button>
+    </nav>
+    <div class="flex-1 overflow-y-auto p-gutter-lg">
+      <div data-vpane="general" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-1.5"><span class="field-label">Marque *</span><input name="brand" required class="field" list="brand-list" placeholder="Ex. Renault"><datalist id="brand-list"></datalist></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Modèle *</span><input name="model" required class="field" placeholder="Ex. Clio V E-Tech"></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Catégorie</span><select name="category" class="field"></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Prix (€) *</span><input name="price" type="number" min="0" step="1" required class="field font-mono"></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Année</span><input name="year" type="number" min="1900" max="2100" class="field font-mono"></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Kilométrage</span><input name="mileage" type="number" min="0" class="field font-mono"></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">État</span><select name="condition" class="field"><option value="used">Occasion</option><option value="new">Neuf</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Énergie</span><select name="fuel" class="field">
+          <option value="">—</option><option value="petrol">Essence</option><option value="diesel">Diesel</option><option value="hybrid">Hybride</option><option value="plugin_hybrid">Hybride rechargeable</option><option value="electric">Électrique</option><option value="lpg">GPL</option><option value="other">Autre</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Boîte de vitesses</span><select name="transmission" class="field"><option value="">—</option><option value="automatic">Automatique</option><option value="manual">Manuelle</option></select></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Puissance</span><input name="power" class="field" placeholder="Ex. 145 ch"></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Couleur</span><input name="color" class="field" placeholder="Ex. Gris titanium"></label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1.5"><span class="field-label">Portes</span><input name="doors" type="number" min="0" max="9" class="field font-mono"></label>
+          <label class="flex flex-col gap-1.5"><span class="field-label">Places</span><input name="seats" type="number" min="0" max="99" class="field font-mono"></label>
+        </div>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Statut</span><select name="status" class="field"><option value="published">En ligne</option><option value="draft">Brouillon (masqué)</option><option value="reserved">Réservé</option><option value="sold">Vendu</option></select></label>
+        <label class="flex items-center gap-3 cursor-pointer self-end py-2.5"><input type="checkbox" name="featured" class="sr-only"><span class="switch"></span><span class="text-label-lg text-on-surface">Mis en avant sur l'accueil</span></label>
+      </div>
+
+      <div data-vpane="media" class="hidden flex-col gap-gutter-md">
+        <label id="dropzone" class="dropzone flex flex-col items-center gap-2">
+          <span class="w-14 h-14 rounded-full bg-primary/10 text-rouge-vif inline-flex items-center justify-center animate-bounce-soft"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_upload</span></span>
+          <span class="text-title-md text-on-surface">Glissez vos photos et vidéos ici</span>
+          <span class="text-label-sm text-on-surface-variant">ou cliquez pour parcourir — JPG, PNG, WEBP, AVIF, MP4, WEBM, MOV — 250 Mo max. par fichier</span>
+          <input id="vm-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm,video/quicktime" class="sr-only">
+        </label>
+        <p class="text-label-sm text-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-title-md" aria-hidden="true">drag_pan</span>Faites glisser les vignettes pour changer l'ordre. La première image sert de couverture.</p>
+        <div id="vm-media" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-sm"></div>
+      </div>
+
+      <div data-vpane="specs" class="hidden flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p class="text-body-md text-on-surface-variant">Ajoutez toutes les caractéristiques utiles : autonomie, Crit'Air, consommation, garantie, nombre de propriétaires…</p>
+          <div class="flex gap-gutter-sm shrink-0">
+            <select id="spec-presets" class="field py-2 w-auto" aria-label="Ajouter une caractéristique courante"><option value="">+ Suggestions…</option></select>
+            <button type="button" id="add-spec" class="btn-secondary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Ligne</button>
+          </div>
+        </div>
+        <div class="hidden sm:grid grid-cols-[1fr_1fr_1fr_40px] gap-gutter-sm text-label-sm text-on-surface-variant px-1"><span>Libellé (FR)</span><span>Libellé (EN)</span><span>Valeur</span><span></span></div>
+        <div id="specs-rows" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+
+      <div data-vpane="text" class="hidden grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5"><span class="field-label">Description 🇫🇷</span><textarea name="description" rows="7" class="field"></textarea></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Description 🇬🇧 <span class="text-on-surface-variant font-normal">(facultatif)</span></span><textarea name="descriptionEn" rows="7" class="field"></textarea></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Équipements 🇫🇷 <span class="text-on-surface-variant font-normal">(un par ligne)</span></span><textarea name="equipment" rows="7" class="field" placeholder="GPS&#10;Caméra de recul&#10;Sièges chauffants"></textarea></label>
+        <label class="flex flex-col gap-1.5"><span class="field-label">Équipements 🇬🇧 <span class="text-on-surface-variant font-normal">(un par ligne)</span></span><textarea name="equipmentEn" rows="7" class="field" placeholder="GPS&#10;Rear camera&#10;Heated seats"></textarea></label>
+      </div>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div id="vm-progress" class="hidden flex-1 max-w-sm">
+        <div class="flex justify-between text-label-sm text-on-surface-variant mb-1"><span>Envoi des fichiers…</span><span id="vm-progress-pct" class="font-mono">0 %</span></div>
+        <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden"><div id="vm-progress-bar" class="h-full bg-rouge-vif w-0 transition-all"></div></div>
+      </div>
+      <p id="vm-error" class="hidden flex-1 text-body-md text-error" role="alert"></p>
+      <div class="flex gap-gutter-sm sm:ml-auto">
+        <button type="button" class="btn-ghost" data-close>Annuler</button>
+        <button type="submit" id="vm-submit" class="btn-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>Enregistrer</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ============================== Détail commande ============================== -->
+<dialog id="order-drawer" class="drawer" aria-label="Détail de la commande">
+  <div class="h-full bg-surface border-l border-outline-variant flex flex-col shadow-lift">
+    <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+      <div class="min-w-0">
+        <p class="text-label-sm text-on-surface-variant">Commande</p>
+        <h2 id="od-title" class="font-headline text-headline-sm text-on-surface truncate font-mono"></h2>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a id="od-client-link" href="#" target="_blank" class="btn-secondary btn-sm" title="Ouvrir l'espace du client"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span><span class="hidden sm:inline">Vue client</span></a>
+        <a id="od-print" href="#" target="_blank" class="btn-secondary btn-sm" title="Récapitulatif imprimable"><span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span><span class="hidden sm:inline">Récap</span></a>
+        <button type="button" id="od-copy" class="btn-icon" title="Copier le lien client" aria-label="Copier le lien client"><span class="material-symbols-outlined" aria-hidden="true">link</span></button>
+        <button type="button" class="btn-icon" data-close aria-label="Fermer"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+    </header>
+    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_420px] overflow-y-auto lg:overflow-hidden">
+      <!-- Discussion -->
+      <section class="flex flex-col min-h-[70vh] lg:min-h-0 border-b lg:border-b-0 lg:border-r border-outline-variant">
+        <div id="od-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md bg-surface-container-low"></div>
+        <form id="od-composer" class="border-t border-outline-variant p-gutter-md flex flex-col gap-2 bg-surface">
+          <div id="od-files" class="flex flex-wrap gap-2 empty:hidden"></div>
+          <div id="od-progress" class="hidden"><div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div id="od-progress-bar" class="h-full bg-rouge-vif w-0 transition-all"></div></div></div>
+          <div class="flex flex-wrap gap-1.5" id="od-quick"></div>
+          <div class="flex items-end gap-2">
+            <label class="btn-icon cursor-pointer shrink-0" title="Joindre photos, vidéos, documents (250 Mo max.)">
+              <span class="material-symbols-outlined" aria-hidden="true">attach_file</span><span class="sr-only">Joindre des fichiers</span>
+              <input id="od-file-input" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.zip" class="sr-only">
+            </label>
+            <button type="button" id="od-share-media" class="btn-icon shrink-0" title="Partager les photos/vidéos du véhicule" aria-label="Partager les médias du véhicule"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span></button>
+            <textarea id="od-text" rows="1" placeholder="Répondre au client…" class="field resize-none max-h-40 py-2.5"></textarea>
+            <button type="submit" id="od-send" class="btn-primary w-11 h-11 p-0 shrink-0 rounded-full" aria-label="Envoyer"><span class="material-symbols-outlined" aria-hidden="true">send</span></button>
+          </div>
+        </form>
+      </section>
+      <!-- Gestion -->
+      <aside id="od-side" class="lg:overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg"></aside>
+    </div>
+  </div>
+</dialog>
+
+<!-- Partage des médias du véhicule -->
+<dialog id="share-modal" class="modal max-w-3xl">
+  <div class="modal-panel">
+    <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-on-surface">Partager des médias du véhicule</h2>
+      <button type="button" class="btn-icon" data-close aria-label="Fermer"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </header>
+    <div id="share-grid" class="flex-1 overflow-y-auto p-gutter-lg grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm"></div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex justify-end gap-gutter-sm">
+      <button type="button" class="btn-ghost" data-close>Annuler</button>
+      <button type="button" id="share-confirm" class="btn-primary">Ajouter au message</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- Formulaire simple (catégorie, avis) -->
+<dialog id="simple-modal" class="modal max-w-xl">
+  <form id="simple-form" class="modal-panel" novalidate>
+    <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+      <h2 id="sm-title" class="font-headline text-headline-sm text-on-surface"></h2>
+      <button type="button" class="btn-icon" data-close aria-label="Fermer"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </header>
+    <div id="sm-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex justify-end gap-gutter-sm">
+      <button type="button" class="btn-ghost" data-close>Annuler</button>
+      <button type="submit" class="btn-primary">Enregistrer</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Confirmation -->
+<dialog id="confirm-modal" class="modal max-w-md">
+  <div class="modal-panel p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+    <span class="w-14 h-14 rounded-full bg-error/15 text-error inline-flex items-center justify-center animate-pop"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete</span></span>
+    <p id="confirm-text" class="text-title-md text-on-surface"></p>
+    <div class="flex gap-gutter-sm">
+      <button type="button" class="btn-secondary" data-close>Annuler</button>
+      <button type="button" id="confirm-ok" class="btn bg-error text-snow hover:brightness-110">Supprimer</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="hidden fixed top-20 right-4 z-[90] max-w-sm glass rounded-lg px-gutter-md py-3 text-body-md text-on-surface shadow-lift" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

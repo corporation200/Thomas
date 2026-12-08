@@ -1,0 +1,59 @@
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn-primary">{{t.a11y.skip}}</a>
+<div class="fixed top-0 inset-x-0 z-[70] h-[2px] bg-gradient-to-r from-primary via-rouge-vif to-argent-metallique scroll-progress pointer-events-none" data-scroll-progress></div>
+
+<header data-header class="sticky top-0 z-50 border-b border-transparent transition-all duration-surface-enter">
+  <div class="absolute inset-0 bg-noir-profond/70 backdrop-blur-xl -z-10 transition-opacity" data-header-bg></div>
+  <div class="container-x h-20 flex items-center justify-between gap-gutter-lg transition-all duration-surface-enter" data-header-inner>
+    <a href="/" class="group flex items-center gap-3 shrink-0" aria-label="THOMAS MOBILITY">
+      <span class="relative block h-11 w-[74px] rounded-md overflow-hidden border border-outline-variant transition-transform duration-surface-enter group-hover:scale-105">
+        <img src="/assets/logo.jpg" alt="" width="74" height="44" class="h-full w-full object-cover">
+      </span>
+      <span class="font-headline text-title-md sm:text-title-lg tracking-wide text-on-surface">THOMAS <span class="text-rouge-vif">MOBILITY</span></span>
+    </a>
+
+    <nav aria-label="Navigation" class="hidden xl:flex items-center gap-gutter-lg">
+      <a href="/" class="nav-link {{active.home}}">{{t.nav.home}}</a>
+      <a href="/vehicules" class="nav-link {{active.catalogue}}">{{t.nav.vehicles}}</a>
+      <a href="/vehicules?groupe=voitures" class="nav-link">{{t.nav.cars}}</a>
+      <a href="/vehicules?groupe=deux-roues" class="nav-link">{{t.nav.twoWheels}}</a>
+      <a href="/a-propos" class="nav-link {{active.about}}">{{t.nav.about}}</a>
+      <a href="/contact" class="nav-link {{active.contact}}">{{t.nav.contact}}</a>
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <a href="/vehicules#recherche" class="btn-icon hidden sm:inline-flex" aria-label="{{t.a11y.search}}" title="{{t.a11y.search}}">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+      </a>
+      <a href="/mes-commandes" class="btn-icon relative hidden sm:inline-flex {{active.my-orders}}" aria-label="{{t.nav.myOrders}}" title="{{t.nav.myOrders}}">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        <span data-orders-dot class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-rouge-vif ring-2 ring-noir-profond animate-pulse-ring"></span>
+      </a>
+      <a href="/lang/{{otherLang}}?next={{path}}" class="btn-icon w-auto px-2.5 gap-1 text-label-sm font-semibold" aria-label="{{t.a11y.lang}}" title="{{t.a11y.lang}}">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>{{otherLangLabel}}
+      </a>
+      <button type="button" class="btn-icon overflow-hidden" data-theme-toggle aria-label="{{t.a11y.theme}}" title="{{t.a11y.theme}}">
+        <span class="material-symbols-outlined text-title-lg transition-transform duration-slow ease-out" data-theme-icon aria-hidden="true">dark_mode</span>
+      </button>
+      <a href="/contact" class="hidden md:inline-flex btn-primary btn-sm">{{t.cta.contact}}</a>
+      <button type="button" aria-label="{{t.a11y.menu}}" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle class="xl:hidden btn-icon">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile plein écran -->
+<div id="mobile-menu" class="fixed inset-0 z-[60] xl:hidden pointer-events-none" aria-hidden="true">
+  <div class="absolute inset-0 bg-ink/60 backdrop-blur-sm opacity-0 transition-opacity duration-surface-enter" data-menu-backdrop></div>
+  <nav class="absolute right-0 top-0 h-full w-[min(88vw,380px)] bg-surface-container-low border-l border-outline-variant p-gutter-lg pt-24 flex flex-col gap-1 translate-x-full transition-transform duration-slow ease-out overflow-y-auto" aria-label="Menu">
+    <a href="/" class="mm-link">{{t.nav.home}}</a>
+    <a href="/vehicules" class="mm-link">{{t.nav.vehicles}}</a>
+    <a href="/vehicules?groupe=voitures" class="mm-link">{{t.nav.cars}}</a>
+    <a href="/vehicules?groupe=deux-roues" class="mm-link">{{t.nav.twoWheels}}</a>
+    <a href="/a-propos" class="mm-link">{{t.nav.about}}</a>
+    <a href="/contact" class="mm-link">{{t.nav.contact}}</a>
+    <a href="/mes-commandes" class="mm-link">{{t.nav.myOrders}}</a>
+    <a href="/contact" class="btn-primary mt-gutter-lg">{{t.cta.contact}}</a>
+    <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn-secondary">WhatsApp</a>
+  </nav>
+</div>

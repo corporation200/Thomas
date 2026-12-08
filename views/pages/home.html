@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 -mt-20">
+  <!-- ============================ HÉRO ============================ -->
+  <section class="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-ink text-snow" data-glow>
+    <div class="absolute inset-0">
+      <img src="/images/hero.jpg" alt="" class="w-full h-full object-cover animate-kenburns" fetchpriority="high">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40"></div>
+    <div class="absolute inset-0 bg-glow"></div>
+    <div class="light-streak top-[28%] left-0 w-[60%]"></div>
+    <div class="light-streak top-[62%] left-[10%] w-[50%]" style="animation-delay:2.2s"></div>
+    <div class="light-streak top-[80%] left-[30%] w-[40%]" style="animation-delay:4s"></div>
+
+    <div class="relative container-x w-full pt-36 pb-gutter-xl grid lg:grid-cols-12 gap-gutter-xl items-center flex-1">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <span class="self-start inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-snow/10 border border-snow/15 backdrop-blur text-label-sm text-snow/90 animate-fade-up">
+          <span class="w-2 h-2 rounded-full bg-rouge-vif animate-pulse"></span>{{t.home.eyebrow}}
+        </span>
+        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg xl:text-display-xl text-snow" data-split>{{settings.heroTitle}}</h1>
+        <p class="text-body-lg text-snow/75 max-w-xl animate-fade-up" style="--d:700ms">{{settings.heroSubtitle}}</p>
+        <div class="flex flex-wrap items-center gap-gutter-md pt-2 animate-fade-up" style="--d:900ms">
+          <a href="/vehicules" class="btn-primary px-gutter-xl py-3.5 shadow-glow">
+            <span>{{t.home.ctaPrimary}}</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="/contact" class="btn-glass px-gutter-xl py-3.5">{{t.home.ctaSecondary}}</a>
+        </div>
+      </div>
+
+      <!-- Carte flottante : paiement -->
+      <div class="hidden lg:flex lg:col-span-5 justify-end">
+        <div class="animate-float">
+          <div class="w-80 rounded-xl bg-ink/50 border border-snow/15 backdrop-blur-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lift animate-fade-up" style="--d:1100ms">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-primary/90 inline-flex items-center justify-center"><span class="material-symbols-outlined text-snow" aria-hidden="true">payments</span></span>
+              <div>
+                <p class="text-label-sm text-snow/60">{{t.home.pay.eyebrow}}</p>
+                <p class="text-title-md text-snow">{{t.home.pay.title}}</p>
+              </div>
+            </div>
+            <ul class="flex flex-col gap-2 text-body-md text-snow/80">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif text-title-md" aria-hidden="true">check_circle</span>{{t.pay.deposit.t}}</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif text-title-md" aria-hidden="true">check_circle</span>{{t.pay.installments.t}}</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif text-title-md" aria-hidden="true">check_circle</span>{{t.pay.delivery.t}}</li>
+            </ul>
+            <div class="h-1.5 rounded-full bg-snow/10 overflow-hidden"><div class="h-full w-1/3 bg-gradient-to-r from-primary to-rouge-vif rounded-full animate-pulse"></div></div>
+            <p class="text-label-sm text-snow/60">10 – 30 % · {{t.stats.deposit}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recherche rapide -->
+    <div class="relative container-x w-full pb-gutter-xl">
+      <form action="/vehicules" method="get" class="rounded-xl bg-ink/55 border border-snow/15 backdrop-blur-xl p-gutter-md sm:p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end shadow-lift animate-fade-up" style="--d:1200ms" aria-label="{{t.qs.title}}">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-sm text-snow/70">{{t.qs.category}}</span>
+          <select name="cat" id="qs-cat" class="w-full rounded-md bg-snow/10 border border-snow/15 text-snow px-3.5 py-2.5 text-body-md focus:border-rouge-vif focus:ring-2 focus:ring-rouge-vif/30">
+            <option value="">{{t.qs.allCategories}}</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-sm text-snow/70">{{t.qs.brand}}</span>
+          <select name="marque" id="qs-brand" class="w-full rounded-md bg-snow/10 border border-snow/15 text-snow px-3.5 py-2.5 text-body-md focus:border-rouge-vif focus:ring-2 focus:ring-rouge-vif/30">
+            <option value="">{{t.qs.allBrands}}</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-sm text-snow/70">{{t.qs.budgetMin}}</span>
+          <input type="number" name="pmin" min="0" step="500" inputmode="numeric" placeholder="5 000" class="w-full rounded-md bg-snow/10 border border-snow/15 text-snow placeholder:text-snow/40 px-3.5 py-2.5 text-body-md tabular-nums focus:border-rouge-vif focus:ring-2 focus:ring-rouge-vif/30">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-sm text-snow/70">{{t.qs.budgetMax}}</span>
+          <input type="number" name="pmax" min="0" step="500" inputmode="numeric" placeholder="120 000" class="w-full rounded-md bg-snow/10 border border-snow/15 text-snow placeholder:text-snow/40 px-3.5 py-2.5 text-body-md tabular-nums focus:border-rouge-vif focus:ring-2 focus:ring-rouge-vif/30">
+        </label>
+        <button type="submit" class="btn-primary w-full py-2.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span><span>{{t.qs.search}}</span>
+        </button>
+      </form>
+      <a href="#chiffres" class="hidden md:flex flex-col items-center gap-1 text-label-sm text-snow/50 mt-gutter-lg mx-auto w-max hover:text-snow transition-colors">
+        {{t.home.scroll}}<span class="material-symbols-outlined animate-bounce-soft" aria-hidden="true">expand_more</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================ CHIFFRES ============================ -->
+  <section id="chiffres" class="border-b border-outline-variant bg-surface-container-low">
+    <div class="container-x grid grid-cols-2 lg:grid-cols-4 divide-x divide-outline-variant" data-stagger>
+      <div class="py-gutter-xl px-gutter-md text-center" data-reveal="up">
+        <p class="font-headline text-display-md text-on-surface tabular-nums"><span id="stat-vehicles">0</span></p>
+        <p class="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{{t.stats.vehicles}}</p>
+      </div>
+      <div class="py-gutter-xl px-gutter-md text-center" data-reveal="up">
+        <p class="font-headline text-display-md text-on-surface tabular-nums"><span id="stat-cats">0</span></p>
+        <p class="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{{t.stats.categories}}</p>
+      </div>
+      <div class="py-gutter-xl px-gutter-md text-center" data-reveal="up">
+        <p class="font-headline text-display-md text-on-surface tabular-nums"><span data-count="3">0</span></p>
+        <p class="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{{t.stats.paymentModes}}</p>
+      </div>
+      <div class="py-gutter-xl px-gutter-md text-center" data-reveal="up">
+        <p class="font-headline text-display-md text-rouge-vif tabular-nums"><span id="stat-deposit" data-suffix=" %">0</span></p>
+        <p class="text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">{{t.stats.deposit}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CATÉGORIES ============================ -->
+  <section class="container-x py-section">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+      <div data-reveal="left">
+        <span class="eyebrow">{{t.home.cats.eyebrow}}</span>
+        <h2 class="section-title mt-3">{{t.home.cats.title}}</h2>
+        <p class="text-body-lg text-on-surface-variant mt-2 max-w-xl">{{t.home.cats.sub}}</p>
+      </div>
+      <a href="/vehicules" class="group inline-flex items-center gap-2 text-label-lg text-on-surface hover:text-rouge-vif transition-colors" data-reveal="right">
+        {{t.home.cats.all}}<span class="material-symbols-outlined text-title-md transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+    <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg auto-rows-[260px]"></div>
+  </section>
+
+  <!-- ============================ À LA UNE ============================ -->
+  <section class="relative py-section bg-surface-container-low border-y border-outline-variant overflow-hidden">
+    <div class="absolute -right-40 top-10 w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+    <div class="relative container-x">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div data-reveal="left">
+          <span class="eyebrow">{{t.home.featured.eyebrow}}</span>
+          <h2 class="section-title mt-3">{{t.home.featured.title}}</h2>
+          <p class="text-body-lg text-on-surface-variant mt-2">{{t.home.featured.sub}}</p>
+        </div>
+        <a href="/vehicules" class="group inline-flex items-center gap-2 text-label-lg text-on-surface hover:text-rouge-vif transition-colors" data-reveal="right">
+          {{t.home.featured.all}}<span class="material-symbols-outlined text-title-md transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+      <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"></div>
+    </div>
+  </section>
+
+  <!-- Marques en défilement -->
+  <section id="brands" class="hidden py-gutter-xl border-b border-outline-variant overflow-hidden" aria-hidden="true">
+    <div class="flex w-max animate-marquee hover:[animation-play-state:paused]" id="brands-track"></div>
+  </section>
+
+  <!-- ============================ ÉTAPES ============================ -->
+  <section class="container-x py-section">
+    <div class="text-center max-w-2xl mx-auto mb-gutter-xl" data-reveal>
+      <span class="eyebrow">{{t.home.steps.eyebrow}}</span>
+      <h2 class="section-title mt-3">{{t.home.steps.title}}</h2>
+    </div>
+    <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg" data-stagger>
+      <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-rouge-vif/60 to-transparent"></div>
+      <div class="relative card p-gutter-lg flex flex-col gap-3 card-hover" data-reveal="up">
+        <span class="relative w-14 h-14 rounded-full bg-primary text-snow inline-flex items-center justify-center shadow-glow"><span class="material-symbols-outlined" aria-hidden="true">search</span></span>
+        <span class="font-mono text-label-sm text-rouge-vif">01</span>
+        <h3 class="text-title-lg text-on-surface">{{t.home.steps.s1t}}</h3>
+        <p class="text-body-md text-on-surface-variant">{{t.home.steps.s1d}}</p>
+      </div>
+      <div class="relative card p-gutter-lg flex flex-col gap-3 card-hover" data-reveal="up">
+        <span class="relative w-14 h-14 rounded-full bg-primary text-snow inline-flex items-center justify-center shadow-glow"><span class="material-symbols-outlined" aria-hidden="true">shopping_cart_checkout</span></span>
+        <span class="font-mono text-label-sm text-rouge-vif">02</span>
+        <h3 class="text-title-lg text-on-surface">{{t.home.steps.s2t}}</h3>
+        <p class="text-body-md text-on-surface-variant">{{t.home.steps.s2d}}</p>
+      </div>
+      <div class="relative card p-gutter-lg flex flex-col gap-3 card-hover" data-reveal="up">
+        <span class="relative w-14 h-14 rounded-full bg-primary text-snow inline-flex items-center justify-center shadow-glow"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span>
+        <span class="font-mono text-label-sm text-rouge-vif">03</span>
+        <h3 class="text-title-lg text-on-surface">{{t.home.steps.s3t}}</h3>
+        <p class="text-body-md text-on-surface-variant">{{t.home.steps.s3d}}</p>
+      </div>
+      <div class="relative card p-gutter-lg flex flex-col gap-3 card-hover" data-reveal="up">
+        <span class="relative w-14 h-14 rounded-full bg-primary text-snow inline-flex items-center justify-center shadow-glow"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span></span>
+        <span class="font-mono text-label-sm text-rouge-vif">04</span>
+        <h3 class="text-title-lg text-on-surface">{{t.home.steps.s4t}}</h3>
+        <p class="text-body-md text-on-surface-variant">{{t.home.steps.s4d}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PAIEMENT ============================ -->
+  <section class="relative py-section overflow-hidden bg-ink text-snow" data-glow>
+    <div class="absolute inset-0 bg-glow"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]"></div>
+    <div class="relative container-x">
+      <div class="text-center max-w-2xl mx-auto mb-gutter-xl" data-reveal>
+        <span class="eyebrow">{{t.home.pay.eyebrow}}</span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-display-md text-snow mt-3">{{t.home.pay.title}}</h2>
+        <p class="text-body-lg text-snow/70 mt-3">{{t.home.pay.sub}}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" data-stagger>
+        <div class="rounded-xl border border-snow/10 bg-snow/[.04] backdrop-blur p-gutter-xl flex flex-col gap-gutter-md transition-all duration-surface-enter hover:-translate-y-1 hover:border-snow/25" data-reveal="up">
+          <span class="w-12 h-12 rounded-lg bg-snow/10 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">savings</span></span>
+          <h3 class="font-headline text-headline-sm">{{t.pay.deposit.t}}</h3>
+          <p class="font-mono text-display-md text-snow">10–30<span class="text-headline-md">%</span></p>
+          <p class="text-body-md text-snow/70">{{t.pay.deposit.d}}</p>
+        </div>
+        <div class="relative rounded-xl border border-rouge-vif/60 bg-gradient-to-b from-primary/25 to-snow/[.03] backdrop-blur p-gutter-xl flex flex-col gap-gutter-md shadow-glow md:-translate-y-3 transition-all duration-surface-enter hover:-translate-y-4" data-reveal="up">
+          <span class="absolute -top-3 left-gutter-xl badge-red shadow-glow">{{t.pay.badge.popular}}</span>
+          <span class="w-12 h-12 rounded-lg bg-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-snow" aria-hidden="true">calendar_month</span></span>
+          <h3 class="font-headline text-headline-sm">{{t.pay.installments.t}}</h3>
+          <p class="font-mono text-display-md text-snow">2–<span id="max-inst">12</span><span class="text-headline-md">×</span></p>
+          <p class="text-body-md text-snow/70">{{t.pay.installments.d}}</p>
+        </div>
+        <div class="rounded-xl border border-snow/10 bg-snow/[.04] backdrop-blur p-gutter-xl flex flex-col gap-gutter-md transition-all duration-surface-enter hover:-translate-y-1 hover:border-snow/25" data-reveal="up">
+          <span class="w-12 h-12 rounded-lg bg-snow/10 inline-flex items-center justify-center"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">local_shipping</span></span>
+          <h3 class="font-headline text-headline-sm">{{t.pay.delivery.t}}</h3>
+          <p class="font-mono text-display-md text-snow">0 €</p>
+          <p class="text-body-md text-snow/70">{{t.pay.delivery.d}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ENGAGEMENTS ============================ -->
+  <section class="container-x py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="lg:col-span-5 relative" data-reveal="left">
+      <div class="relative rounded-xl overflow-hidden border border-outline-variant aspect-[4/5] group">
+        <img src="/images/showroom.jpg" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-gutter-xl left-gutter-lg right-28 text-snow">
+          <span class="eyebrow">{{t.home.about.eyebrow}}</span>
+          <p class="font-headline text-headline-sm mt-2">{{t.home.about.title}}</p>
+        </div>
+      </div>
+      <div class="absolute -bottom-6 -right-4 sm:-right-6 w-28 h-28 rounded-xl overflow-hidden border-4 border-surface shadow-lift animate-float">
+        <img src="/assets/logo-square.jpg" alt="" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+      <div data-reveal>
+        <span class="eyebrow">{{t.home.why.eyebrow}}</span>
+        <h2 class="section-title mt-3">{{t.home.why.title}}</h2>
+        <p class="text-body-lg text-on-surface-variant mt-3">{{t.home.about.text}}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" data-stagger>
+        <div class="card p-gutter-lg flex gap-gutter-md card-hover" data-reveal="up">
+          <span class="material-symbols-outlined text-headline-md text-rouge-vif" aria-hidden="true">support_agent</span>
+          <div><h3 class="text-title-md text-on-surface">{{t.why.1t}}</h3><p class="text-body-md text-on-surface-variant mt-1">{{t.why.1d}}</p></div>
+        </div>
+        <div class="card p-gutter-lg flex gap-gutter-md card-hover" data-reveal="up">
+          <span class="material-symbols-outlined text-headline-md text-rouge-vif" aria-hidden="true">garage</span>
+          <div><h3 class="text-title-md text-on-surface">{{t.why.2t}}</h3><p class="text-body-md text-on-surface-variant mt-1">{{t.why.2d}}</p></div>
+        </div>
+        <div class="card p-gutter-lg flex gap-gutter-md card-hover" data-reveal="up">
+          <span class="material-symbols-outlined text-headline-md text-rouge-vif" aria-hidden="true">verified_user</span>
+          <div><h3 class="text-title-md text-on-surface">{{t.why.3t}}</h3><p class="text-body-md text-on-surface-variant mt-1">{{t.why.3d}}</p></div>
+        </div>
+        <div class="card p-gutter-lg flex gap-gutter-md card-hover" data-reveal="up">
+          <span class="material-symbols-outlined text-headline-md text-rouge-vif" aria-hidden="true">public</span>
+          <div><h3 class="text-title-md text-on-surface">{{t.why.4t}}</h3><p class="text-body-md text-on-surface-variant mt-1">{{t.why.4d}}</p></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-gutter-md" data-reveal>
+        <a href="/a-propos" class="btn-secondary">{{t.home.about.cta1}}</a>
+        <a href="/contact?objet=livraison" class="btn-primary">{{t.home.about.cta2}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ AVIS ============================ -->
+  <section id="testimonials" class="hidden py-section bg-surface-container-low border-y border-outline-variant">
+    <div class="container-x">
+      <div class="mb-gutter-xl" data-reveal>
+        <span class="eyebrow">{{t.home.reviews.eyebrow}}</span>
+        <h2 class="section-title mt-3">{{t.home.reviews.title}}</h2>
+        <p class="text-body-lg text-on-surface-variant mt-2">{{t.home.reviews.sub}}</p>
+      </div>
+      <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg"></div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="container-x py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-4" data-reveal="left">
+      <span class="eyebrow">{{t.home.faq.eyebrow}}</span>
+      <h2 class="section-title mt-3">{{t.home.faq.title}}</h2>
+    </div>
+    <div class="lg:col-span-8 flex flex-col gap-gutter-sm" data-stagger>
+      <details data-accordion class="group card px-gutter-lg" data-reveal="up">
+        <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between gap-gutter-md text-title-md text-on-surface">{{t.faq.q1}}<span class="material-symbols-outlined transition-transform duration-surface-enter group-open:rotate-45 text-rouge-vif" aria-hidden="true">add</span></summary>
+        <div data-accordion-body class="overflow-hidden"><p class="pb-gutter-md text-body-md text-on-surface-variant">{{t.faq.a1}}</p></div>
+      </details>
+      <details data-accordion class="group card px-gutter-lg" data-reveal="up">
+        <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between gap-gutter-md text-title-md text-on-surface">{{t.faq.q2}}<span class="material-symbols-outlined transition-transform duration-surface-enter group-open:rotate-45 text-rouge-vif" aria-hidden="true">add</span></summary>
+        <div data-accordion-body class="overflow-hidden"><p class="pb-gutter-md text-body-md text-on-surface-variant">{{t.faq.a2}}</p></div>
+      </details>
+      <details data-accordion class="group card px-gutter-lg" data-reveal="up">
+        <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between gap-gutter-md text-title-md text-on-surface">{{t.faq.q3}}<span class="material-symbols-outlined transition-transform duration-surface-enter group-open:rotate-45 text-rouge-vif" aria-hidden="true">add</span></summary>
+        <div data-accordion-body class="overflow-hidden"><p class="pb-gutter-md text-body-md text-on-surface-variant">{{t.faq.a3}}</p></div>
+      </details>
+      <details data-accordion class="group card px-gutter-lg" data-reveal="up">
+        <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between gap-gutter-md text-title-md text-on-surface">{{t.faq.q4}}<span class="material-symbols-outlined transition-transform duration-surface-enter group-open:rotate-45 text-rouge-vif" aria-hidden="true">add</span></summary>
+        <div data-accordion-body class="overflow-hidden"><p class="pb-gutter-md text-body-md text-on-surface-variant">{{t.faq.a4}}</p></div>
+      </details>
+      <details data-accordion class="group card px-gutter-lg" data-reveal="up">
+        <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between gap-gutter-md text-title-md text-on-surface">{{t.faq.q5}}<span class="material-symbols-outlined transition-transform duration-surface-enter group-open:rotate-45 text-rouge-vif" aria-hidden="true">add</span></summary>
+        <div data-accordion-body class="overflow-hidden"><p class="pb-gutter-md text-body-md text-on-surface-variant">{{t.faq.a5}}</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="container-x pb-section">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-rouge-vif to-[#7a0008] p-gutter-xl sm:p-section-sm text-snow" data-reveal="zoom">
+      <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full border-[40px] border-snow/10 animate-spin-slow"></div>
+      <div class="absolute right-24 bottom-[-60px] w-52 h-52 rounded-full border-[24px] border-snow/10"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div class="max-w-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-display-md">{{t.home.cta.title}}</h2>
+          <p class="text-body-lg text-snow/85 mt-3">{{t.home.cta.text}}</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-md shrink-0">
+          <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn bg-snow text-ink hover:bg-snow/90 px-gutter-xl py-3.5"><span class="material-symbols-outlined" aria-hidden="true">chat</span>{{t.home.cta.btn}}</a>
+          <a href="/contact" class="btn-glass px-gutter-xl py-3.5">{{t.cta.contact}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+<script>
+(async function () {
+  const { esc, t } = TM;
+  document.getElementById('categories-grid').innerHTML = TM.skeletons(6, 'h-full lg:col-span-2');
+  document.getElementById('featured-grid').innerHTML = TM.skeletons(4, 'h-[420px]');
+  try {
+    const [site, featured, all] = await Promise.all([TM.site(), TM.api('/api/vehicles?featured=1'), TM.api('/api/vehicles')]);
+
+    // Chiffres réels
+    document.getElementById('stat-vehicles').dataset.count = all.length;
+    document.getElementById('stat-cats').dataset.count = site.categories.length;
+    document.getElementById('stat-deposit').dataset.count = site.settings.depositMin;
+    document.getElementById('max-inst').textContent = site.settings.maxInstallments;
+
+    // Recherche rapide
+    document.getElementById('qs-cat').insertAdjacentHTML('beforeend', site.categories.map((c) => `<option value="${esc(c.id)}">${esc(TM.catName(c))}</option>`).join(''));
+    const brands = [...new Set(all.map((v) => v.brand))].sort((a, b) => a.localeCompare(b));
+    document.getElementById('qs-brand').insertAdjacentHTML('beforeend', brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join(''));
+
+    // Catégories (grille « bento »)
+    const spans = ['lg:col-span-3 lg:row-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
+    document.getElementById('categories-grid').innerHTML = site.categories.map((c, i) => `
+      <a href="/vehicules?cat=${encodeURIComponent(c.id)}" class="group relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container flex flex-col justify-end ${spans[i % 6] || 'lg:col-span-2'} min-h-[260px] text-snow" data-reveal="zoom" style="--i:${i}">
+        ${c.image
+          ? `<img src="${esc(c.image)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110">`
+          : `<div class="absolute inset-0">${TM.placeholder(c.icon)}</div>`}
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent transition-opacity duration-slow group-hover:opacity-90"></div>
+        <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/15 transition-colors duration-slow"></div>
+        <div class="relative p-gutter-lg flex items-end justify-between gap-gutter-md">
+          <div>
+            <span class="inline-flex w-10 h-10 mb-3 rounded-full bg-snow/10 backdrop-blur border border-snow/20 items-center justify-center transition-all duration-surface-enter group-hover:bg-primary group-hover:border-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">${esc(c.icon)}</span></span>
+            <h3 class="font-headline text-headline-sm">${esc(TM.catName(c))}</h3>
+            <p class="text-label-sm text-snow/70 tabular-nums">${c.count} ${TM.plural(c.count)}</p>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-snow text-ink inline-flex items-center justify-center translate-y-3 opacity-0 transition-all duration-surface-enter group-hover:translate-y-0 group-hover:opacity-100"><span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></span>
+        </div>
+      </a>`).join('');
+
+    // À la une
+    const list = featured.slice(0, 4);
+    for (const v of all) { if (list.length >= 4) break; if (!list.some((x) => x.id === v.id)) list.push(v); }
+    document.getElementById('featured-grid').innerHTML = list.length ? list.map(TM.vehicleCard).join('') : `
+      <div class="col-span-full card p-gutter-xl flex flex-col items-center text-center gap-gutter-md" data-reveal="zoom">
+        <span class="w-16 h-16 rounded-full bg-primary/15 inline-flex items-center justify-center animate-float"><span class="material-symbols-outlined text-rouge-vif text-headline-md" aria-hidden="true">directions_car</span></span>
+        <p class="text-body-lg text-on-surface-variant max-w-lg">${esc(t('home.featured.empty'))}</p>
+        <a href="/contact?objet=recherche" class="btn-primary">${esc(t('cat.empty.request'))}</a>
+      </div>`;
+
+    // Marques
+    if (brands.length >= 3) {
+      const item = (b) => `<span class="mx-gutter-xl font-headline text-headline-md text-on-surface-variant/50 hover:text-on-surface transition-colors whitespace-nowrap">${esc(b)}</span><span class="text-rouge-vif">✦</span>`;
+      const row = brands.map(item).join('');
+      document.getElementById('brands-track').innerHTML = row + row + row + row;
+      document.getElementById('brands').classList.remove('hidden');
+    }
+
+    // Avis
+    if (site.testimonials.length) {
+      document.getElementById('testimonials').classList.remove('hidden');
+      document.getElementById('testimonials-grid').innerHTML = site.testimonials.slice(0, 6).map((tm, i) => `
+        <article class="card p-gutter-lg flex flex-col justify-between gap-gutter-md card-hover" data-reveal="up" style="--i:${i}">
+          <div>
+            <span class="font-headline text-display-md text-rouge-vif leading-none">“</span>
+            <p class="text-body-lg text-on-surface">${esc(TM.testimonialText(tm))}</p>
+          </div>
+          <div class="border-t border-outline-variant pt-gutter-sm flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-primary text-snow inline-flex items-center justify-center font-headline">${esc(tm.name.charAt(0))}</span>
+            <div><p class="text-label-lg text-on-surface">${esc(tm.name)}</p><p class="text-label-sm text-on-surface-variant">${esc(tm.location)}</p></div>
+          </div>
+        </article>`).join('');
+    }
+    TM.reveal();
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>

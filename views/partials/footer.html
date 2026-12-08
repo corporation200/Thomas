@@ -1,0 +1,73 @@
+<footer class="relative mt-auto overflow-hidden border-t border-outline-variant bg-noir-profond">
+  <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none"></div>
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[300px] rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+  <div class="relative container-x py-section-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-md" data-reveal>
+      <a href="/" class="flex items-center gap-3">
+        <img src="/assets/logo.jpg" alt="" width="68" height="40" class="h-10 w-[68px] object-cover rounded-md border border-outline-variant">
+        <span class="font-headline text-title-lg text-on-surface">THOMAS <span class="text-rouge-vif">MOBILITY</span></span>
+      </a>
+      <p class="text-body-md text-on-surface-variant max-w-sm">{{t.footer.tagline}}</p>
+      <div class="flex flex-wrap gap-2" data-socials>
+        <a href="{{settings.instagram}}" data-social target="_blank" rel="noopener" class="btn-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.3 4.3 0 1 1 0-8.7 4.3 4.3 0 0 1 0 8.7zm6.9-11.3a1.6 1.6 0 1 0 0 3.1 1.6 1.6 0 0 0 0-3.1z"/></svg></a>
+        <a href="{{settings.facebook}}" data-social target="_blank" rel="noopener" class="btn-icon" aria-label="Facebook"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10 1 9.2 3.9 9.2 5.8V8H7v4h2.3v11H14V12h3.2l.4-4H14z"/></svg></a>
+        <a href="{{settings.tiktok}}" data-social target="_blank" rel="noopener" class="btn-icon" aria-label="TikTok"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M19.6 6.7a5 5 0 0 1-3.9-4.4V2h-3.5v13.6a2.9 2.9 0 1 1-2-2.8V9.2a6.4 6.4 0 1 0 5.5 6.4V8.7a8.4 8.4 0 0 0 4.9 1.6V6.8l-1-.1z"/></svg></a>
+        <a href="{{settings.linkedin}}" data-social target="_blank" rel="noopener" class="btn-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9V21H9z"/></svg></a>
+        <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn-icon" aria-label="WhatsApp"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span></a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-2" data-reveal style="--i:1">
+      <h2 class="text-label-lg text-on-surface mb-gutter-md">{{t.footer.quickLinks}}</h2>
+      <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+        <li><a href="/" class="hover:text-rouge-vif transition-colors">{{t.nav.home}}</a></li>
+        <li><a href="/vehicules" class="hover:text-rouge-vif transition-colors">{{t.nav.vehicles}}</a></li>
+        <li><a href="/a-propos" class="hover:text-rouge-vif transition-colors">{{t.nav.about}}</a></li>
+        <li><a href="/contact" class="hover:text-rouge-vif transition-colors">{{t.nav.contact}}</a></li>
+        <li><a href="/mes-commandes" class="hover:text-rouge-vif transition-colors">{{t.nav.myOrders}}</a></li>
+        <li><a href="/admin" rel="nofollow" class="hover:text-rouge-vif transition-colors">{{t.footer.admin}}</a></li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3" data-reveal style="--i:2">
+      <h2 class="text-label-lg text-on-surface mb-gutter-md">{{t.footer.categories}}</h2>
+      <ul id="footer-categories" class="flex flex-col gap-2.5 text-body-md text-on-surface-variant"></ul>
+    </div>
+
+    <div class="lg:col-span-3" data-reveal style="--i:3">
+      <h2 class="text-label-lg text-on-surface mb-gutter-md">{{t.footer.contact}}</h2>
+      <ul class="flex flex-col gap-3 text-body-md text-on-surface-variant">
+        <li class="flex gap-2.5"><span class="material-symbols-outlined text-rouge-vif text-title-md mt-0.5" aria-hidden="true">location_on</span><span>{{settings.address}}</span></li>
+        <li class="flex gap-2.5"><span class="material-symbols-outlined text-rouge-vif text-title-md mt-0.5" aria-hidden="true">call</span><a href="{{settings.phoneHref}}" class="hover:text-on-surface">{{settings.phone}}</a></li>
+        <li class="flex gap-2.5"><span class="material-symbols-outlined text-rouge-vif text-title-md mt-0.5" aria-hidden="true">mail</span><a href="mailto:{{settings.email}}" class="hover:text-on-surface break-all">{{settings.email}}</a></li>
+        <li class="flex gap-2.5"><span class="material-symbols-outlined text-rouge-vif text-title-md mt-0.5" aria-hidden="true">schedule</span><span>{{settings.hours}}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="relative border-t border-outline-variant">
+    <div class="container-x py-gutter-md flex flex-col md:flex-row items-center justify-between gap-gutter-md text-label-sm text-on-surface-variant">
+      <span>© {{year}} THOMAS MOBILITY — {{t.footer.rights}}</span>
+      <div class="flex flex-wrap justify-center gap-x-gutter-lg gap-y-2">
+        <a href="/mentions-legales" class="hover:text-on-surface">{{t.footer.legal}}</a>
+        <a href="/confidentialite" class="hover:text-on-surface">{{t.footer.privacy}}</a>
+        <a href="/cgv" class="hover:text-on-surface">{{t.footer.cgv}}</a>
+      </div>
+      <button type="button" data-back-top class="inline-flex items-center gap-1 hover:text-on-surface">{{t.footer.backTop}}<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span></button>
+    </div>
+  </div>
+</footer>
+
+<a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" aria-label="{{t.footer.whatsapp}}" title="{{t.footer.whatsapp}}" class="no-print fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-success text-snow inline-flex items-center justify-center shadow-lift animate-pulse-ring isolate transition-transform duration-surface-enter hover:scale-110">
+  <svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36A9.4 9.4 0 0 1 2.6 12.06C2.6 6.86 6.84 2.6 12.06 2.6c2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.45-9.44 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.05.7C5.79.7.69 5.79.69 12.05c0 2 .52 3.96 1.52 5.68L.6 23.3l5.7-1.5a11.33 11.33 0 0 0 5.75 1.47h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>
+</a>
+
+<div id="cookie-banner" class="no-print hidden fixed bottom-4 right-4 left-4 sm:left-auto z-50 sm:max-w-md glass rounded-lg p-gutter-md flex-col gap-gutter-sm shadow-lift animate-fade-up" role="dialog" aria-label="Cookies">
+  <p class="text-body-md text-on-surface">🍪 {{t.cookie.text}} <a href="/confidentialite" class="underline">{{t.cookie.more}}</a></p>
+  <div class="flex justify-end gap-gutter-sm">
+    <button type="button" data-cookie="refuse" class="btn-secondary btn-sm">{{t.cookie.refuse}}</button>
+    <button type="button" data-cookie="accept" class="btn-primary btn-sm">{{t.cookie.accept}}</button>
+  </div>
+</div>
+<div id="toast" class="no-print hidden fixed top-24 right-4 z-[90] max-w-sm glass rounded-lg px-gutter-md py-3 text-body-md text-on-surface shadow-lift" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>

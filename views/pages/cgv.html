@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1">
+  <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-low">
+    <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+    <div class="relative container-x py-section-sm max-w-4xl flex items-end justify-between gap-gutter-lg">
+      <div>
+        <span class="eyebrow" data-reveal="up">{{t.legal.eyebrow}}</span>
+        <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2" data-split><!--lang:fr-->Conditions générales de vente<!--/lang--><!--lang:en-->Terms of sale<!--/lang--></h1>
+      </div>
+      <span class="hidden sm:inline-flex w-20 h-20 shrink-0 rounded-2xl bg-primary/10 text-rouge-vif items-center justify-center animate-float"><span class="material-symbols-outlined text-display-md-mobile" aria-hidden="true">description</span></span>
+    </div>
+  </section>
+  <div class="container-x py-section-sm max-w-4xl">
+    <article class="prose-legal" data-reveal="up">
+<!--lang:fr-->
+      <p class="!text-on-surface p-gutter-md rounded-lg border border-warning/50 bg-warning/10">Ce document est un modèle à faire valider par un professionnel du droit avant la mise en ligne définitive.</p>
+      <h2>1. Objet</h2>
+      <p>Les présentes conditions régissent les ventes de véhicules neufs et d'occasion réalisées par {{settings.legalName}} auprès de clients particuliers et professionnels, en France et à l'international.</p>
+      <h2>2. Offres et prix</h2>
+      <p>Les prix sont indiqués en euros toutes taxes comprises, hors frais de livraison, d'immatriculation et de formalités administratives, sauf mention contraire. Ces frais éventuels sont communiqués au client avant tout paiement.</p>
+      <h2>3. Commande</h2>
+      <p>Le client passe commande en ligne en choisissant un véhicule, un mode de livraison et une formule de paiement. Un récapitulatif lui est présenté avant validation. La commande est ensuite confirmée par le vendeur dans l'espace commande du client.</p>
+      <h2>4. Formules de paiement</h2>
+      <ul>
+        <li><strong>Acompte avant livraison</strong> : un acompte compris entre {{settings.depositMin}} % et {{settings.depositMax}} % du prix est réglé après confirmation de la commande, le solde à la livraison.</li>
+        <li><strong>Paiement échelonné</strong> : après l'acompte, le solde est réglé en mensualités (jusqu'à {{settings.maxInstallments}}) selon l'échéancier affiché dans l'espace commande.</li>
+        <li><strong>Livraison avant paiement</strong> : sous réserve d'acceptation par le vendeur, le prix est réglé intégralement à la livraison.</li>
+      </ul>
+      <p>Les moyens de paiement acceptés sont précisés dans l'espace commande. Le transfert de propriété intervient au paiement complet du prix.</p>
+      <h2>5. Livraison</h2>
+      <p>La livraison est organisée en France et à l'international selon la destination, ou le véhicule peut être retiré en agence. Les délais communiqués sont indicatifs.</p>
+      <h2>6. Garanties</h2>
+      <p>Les véhicules bénéficient des garanties légales de conformité et des vices cachés, ainsi que, le cas échéant, de la garantie constructeur ou commerciale précisée dans l'offre.</p>
+      <h2>7. Droit de rétractation</h2>
+      <p>En cas de vente conclue à distance avec un consommateur, celui-ci dispose d'un délai de 14 jours pour exercer son droit de rétractation, dans les conditions prévues par le Code de la consommation.</p>
+      <h2>8. Litiges</h2>
+      <p>En cas de litige, une solution amiable sera recherchée en priorité. Le consommateur peut recourir gratuitement à un médiateur de la consommation. À défaut, les tribunaux compétents seront saisis.</p>
+<!--/lang-->
+<!--lang:en-->
+      <p class="!text-on-surface p-gutter-md rounded-lg border border-warning/50 bg-warning/10">This document is a template and should be reviewed by a legal professional before final publication. The French version prevails.</p>
+      <h2>1. Purpose</h2>
+      <p>These terms govern the sale of new and used vehicles by {{settings.legalName}} to private and business customers, in France and abroad.</p>
+      <h2>2. Offers and prices</h2>
+      <p>Prices are shown in euros including VAT, excluding delivery, registration and paperwork fees unless stated otherwise. Any such fees are shared with the customer before any payment.</p>
+      <h2>3. Orders</h2>
+      <p>Customers order online by choosing a vehicle, a delivery method and a payment option. A summary is shown before confirmation. The order is then confirmed by the seller in the customer's order area.</p>
+      <h2>4. Payment options</h2>
+      <ul>
+        <li><strong>Deposit before delivery</strong>: a deposit of {{settings.depositMin}}% to {{settings.depositMax}}% of the price is paid once the order is confirmed, the balance on delivery.</li>
+        <li><strong>Instalments</strong>: after the deposit, the balance is paid in monthly instalments (up to {{settings.maxInstallments}}) according to the schedule shown in the order area.</li>
+        <li><strong>Delivery before payment</strong>: subject to the seller's approval, the full price is paid on delivery.</li>
+      </ul>
+      <p>Accepted payment methods are given in the order area. Ownership passes to the customer once the price has been paid in full.</p>
+      <h2>5. Delivery</h2>
+      <p>Delivery is arranged in France and abroad depending on the destination, or the vehicle can be collected from our agency. Lead times are indicative.</p>
+      <h2>6. Warranties</h2>
+      <p>Vehicles are covered by the legal warranties of conformity and against hidden defects and, where applicable, by the manufacturer's or commercial warranty stated in the offer.</p>
+      <h2>7. Right of withdrawal</h2>
+      <p>For distance sales to consumers, the customer has 14 days to withdraw, under the conditions set by the French Consumer Code.</p>
+      <h2>8. Disputes</h2>
+      <p>In case of dispute, an amicable solution will be sought first. Consumers may use a consumer mediator free of charge. Failing that, the competent courts will have jurisdiction.</p>
+<!--/lang-->
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

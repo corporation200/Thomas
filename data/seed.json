@@ -1,0 +1,116 @@
+{
+  "settings": {
+    "heroTitle": "TROUVEZ LE VÉHICULE QUI VOUS CORRESPOND",
+    "heroSubtitle": "Découvrez notre sélection de voitures, motos, scooters et solutions de mobilité. Des véhicules sélectionnés pour répondre à vos besoins, avec un accompagnement personnalisé.",
+    "phone": "À renseigner",
+    "whatsapp": "33600000000",
+    "email": "contact@thomas-mobility.fr",
+    "address": "À renseigner — France",
+    "hours": "Lundi – Samedi, 09h00 – 19h00",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "legalName": "THOMAS MOBILITY",
+    "legalForm": "À renseigner",
+    "siret": "À renseigner",
+    "vatNumber": "À renseigner",
+    "director": "À renseigner",
+    "host": "À renseigner (nom, adresse et téléphone de l'hébergeur)",
+    "heroTitleEn": "FIND THE VEHICLE THAT SUITS YOU",
+    "heroSubtitleEn": "Discover our selection of cars, motorbikes, scooters and mobility solutions. Vehicles chosen to meet your needs, with personal support.",
+    "hoursEn": "Monday – Saturday, 9am – 7pm",
+    "paymentInstructions": "Les coordonnées bancaires (IBAN) et les modalités de règlement vous sont communiquées par le vendeur dans la discussion après confirmation de la commande.",
+    "paymentInstructionsEn": "Bank details (IBAN) and payment terms are shared by the seller in the chat once your order is confirmed.",
+    "depositMin": 10,
+    "depositMax": 30,
+    "maxInstallments": 12
+  },
+  "categories": [
+    {
+      "id": "voitures",
+      "name": "Voitures",
+      "icon": "directions_car",
+      "image": "/images/cat-voitures.jpg",
+      "group": "voitures",
+      "nameEn": "Cars"
+    },
+    {
+      "id": "sans-permis",
+      "name": "Voitures sans permis",
+      "icon": "electric_car",
+      "image": "/images/cat-sans-permis.jpg",
+      "group": "voitures",
+      "nameEn": "Licence-free cars"
+    },
+    {
+      "id": "motos",
+      "name": "Motos",
+      "icon": "two_wheeler",
+      "image": "/images/cat-motos.jpg",
+      "group": "deux-roues",
+      "nameEn": "Motorbikes"
+    },
+    {
+      "id": "scooters",
+      "name": "Scooters",
+      "icon": "moped",
+      "image": "",
+      "group": "deux-roues",
+      "nameEn": "Scooters"
+    },
+    {
+      "id": "velos",
+      "name": "Vélos électriques",
+      "icon": "electric_bike",
+      "image": "/images/cat-velos.jpg",
+      "group": "deux-roues",
+      "nameEn": "E-bikes"
+    },
+    {
+      "id": "utilitaires",
+      "name": "Véhicules utilitaires",
+      "icon": "local_shipping",
+      "image": "",
+      "group": "utilitaires",
+      "nameEn": "Vans & utility"
+    }
+  ],
+  "vehicles": [],
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Marc-Antoine D.",
+      "location": "Genève, Suisse",
+      "text": "Dossier traité avec un grand sérieux de Paris jusqu'à la livraison à Genève. Le véhicule était strictement conforme aux photos.",
+      "published": false,
+      "example": true,
+      "textEn": "Handled very professionally from Paris to delivery in Geneva. The vehicle was exactly as shown in the photos."
+    },
+    {
+      "id": "t2",
+      "name": "Sophie L.",
+      "location": "Lyon, France",
+      "text": "Équipe réactive sur WhatsApp, historique d'entretien complet fourni avant la réservation. Une expérience rassurante.",
+      "published": false,
+      "example": true,
+      "textEn": "Responsive team on WhatsApp, full service history provided before booking. A reassuring experience."
+    },
+    {
+      "id": "t3",
+      "name": "Karim B.",
+      "location": "Bruxelles, Belgique",
+      "text": "Commande de deux utilitaires et d'un scooter pour notre société. Délais tenus et accompagnement administratif impeccable.",
+      "published": false,
+      "example": true,
+      "textEn": "We ordered two vans and a scooter for our company. Deadlines met and excellent admin support."
+    }
+  ],
+  "inquiries": [],
+  "visits": {},
+  "orders": [],
+  "messages": [],
+  "counters": {
+    "order": 0
+  }
+}

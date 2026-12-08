@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="min-h-screen flex flex-col">
+{{> header}}
+
+<main id="contenu" class="flex-1 container-x py-gutter-xl w-full flex flex-col gap-gutter-xl">
+  <!-- Confirmation de commande -->
+  <div id="welcome" class="hidden relative overflow-hidden card p-gutter-lg sm:p-gutter-xl border-success/50 flex-col sm:flex-row sm:items-center gap-gutter-lg animate-pop">
+    <div id="confetti" class="pointer-events-none absolute inset-0"></div>
+    <span class="relative w-16 h-16 shrink-0 rounded-full bg-success text-snow inline-flex items-center justify-center animate-pulse-ring isolate"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">check</span></span>
+    <div class="relative flex-1">
+      <p class="font-headline text-headline-sm text-on-surface" id="welcome-title"></p>
+      <p class="text-body-md text-on-surface-variant mt-1">{{t.sys.order_created}}</p>
+    </div>
+  </div>
+
+  <!-- En-tête de commande -->
+  <section class="flex flex-col gap-gutter-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div>
+        <span class="eyebrow">{{t.o.eyebrow}}</span>
+        <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface mt-2"><span>{{t.o.number}}</span> <span id="o-number" class="font-mono"></span></h1>
+        <p id="o-date" class="text-body-md text-on-surface-variant mt-1"></p>
+      </div>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <span id="o-status"></span>
+        <button type="button" id="copy-link" class="btn-secondary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>{{t.o.copy}}</button>
+        <a id="print-link" href="#" target="_blank" class="btn-secondary btn-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span><span class="hidden sm:inline">{{t.o.print}}</span></a>
+      </div>
+    </div>
+    <ol id="timeline" class="grid grid-cols-5 gap-2"></ol>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Discussion -->
+    <section class="lg:col-span-7 card flex flex-col overflow-hidden" aria-label="{{t.o.chat.t}}">
+      <header class="p-gutter-md sm:p-gutter-lg border-b border-outline-variant flex items-center gap-3">
+        <span class="relative">
+          <img src="/assets/logo-square.jpg" alt="" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-surface-container"></span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-title-md text-on-surface">{{t.o.chat.t}}</h2>
+          <p class="text-label-sm text-on-surface-variant truncate">{{t.o.chat.sub}}</p>
+        </div>
+        <a href="{{settings.whatsappUrl}}" target="_blank" rel="noopener" class="btn-icon" aria-label="WhatsApp"><span class="material-symbols-outlined text-success" aria-hidden="true">call</span></a>
+      </header>
+      <div id="messages" class="h-[58vh] min-h-[380px] overflow-y-auto p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md bg-surface-container-low" aria-live="polite"></div>
+      <form id="composer" class="border-t border-outline-variant p-gutter-sm sm:p-gutter-md flex flex-col gap-2">
+        <div id="files-preview" class="flex flex-wrap gap-2 empty:hidden"></div>
+        <div class="flex items-end gap-2">
+          <label class="btn-icon cursor-pointer shrink-0" title="{{t.o.chat.attach}}">
+            <span class="material-symbols-outlined" aria-hidden="true">attach_file</span><span class="sr-only">{{t.o.chat.attach}}</span>
+            <input id="files" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.zip" class="sr-only">
+          </label>
+          <textarea id="text" rows="1" placeholder="{{t.o.chat.ph}}" class="field resize-none max-h-40 py-2.5"></textarea>
+          <button type="submit" id="send" class="btn-primary w-11 h-11 p-0 shrink-0 rounded-full" aria-label="{{t.o.chat.send}}"><span class="material-symbols-outlined" aria-hidden="true">send</span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Récapitulatif -->
+    <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+      <div class="card overflow-hidden" data-reveal="right">
+        <a id="o-vehicle-link" href="#" class="group flex gap-gutter-md p-gutter-md border-b border-outline-variant hover:bg-surface-container-high transition-colors">
+          <div id="o-vehicle-img" class="w-28 aspect-[4/3] rounded-md overflow-hidden bg-surface-container-high shrink-0"></div>
+          <div class="min-w-0">
+            <p class="text-label-sm text-on-surface-variant">{{t.o.vehicle}}</p>
+            <p id="o-vehicle-name" class="text-title-md text-on-surface group-hover:text-rouge-vif transition-colors"></p>
+            <p id="o-vehicle-meta" class="text-label-sm text-on-surface-variant"></p>
+          </div>
+        </a>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="text-body-md text-on-surface-variant">{{t.co.recap.total}}</span>
+            <span id="o-total" class="font-mono text-headline-sm text-on-surface tabular-nums"></span>
+          </div>
+          <div>
+            <div class="flex justify-between text-label-sm mb-1.5"><span class="text-success"><span>{{t.o.paid}}</span> · <span id="o-paid" class="font-mono"></span></span><span class="text-on-surface-variant"><span>{{t.o.remaining}}</span> · <span id="o-remaining" class="font-mono"></span></span></div>
+            <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden"><div id="o-progress" class="h-full rounded-full bg-gradient-to-r from-success to-[#4ade80] transition-all duration-[1200ms] ease-out" style="width:0"></div></div>
+          </div>
+          <div>
+            <p class="text-label-lg text-on-surface"><span>{{t.co.recap.payment}}</span> : <span id="o-paymode" class="text-rouge-vif"></span></p>
+            <ul id="o-schedule" class="flex flex-col gap-1.5 mt-2"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="pay-instructions" class="hidden card p-gutter-lg border-rouge-vif/40" data-reveal="right">
+        <p class="text-label-lg text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-rouge-vif" aria-hidden="true">account_balance</span>{{t.o.payInstructions}}</p>
+        <p id="pay-instructions-text" class="text-body-md text-on-surface-variant mt-2 whitespace-pre-line"></p>
+      </div>
+
+      <div class="card p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-gutter-md text-body-md" data-reveal="right">
+        <div><p class="text-label-lg text-on-surface mb-1">{{t.co.recap.client}}</p><p id="o-client" class="text-on-surface-variant break-words"></p></div>
+        <div><p class="text-label-lg text-on-surface mb-1">{{t.co.recap.delivery}}</p><p id="o-delivery" class="text-on-surface-variant"></p></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{{> footer}}
+<script>
+(async function () {
+  const { esc, t, price } = TM;
+  const $ = (id) => document.getElementById(id);
+  const token = location.pathname.split('/').filter(Boolean)[1];
+  TM.saveOrder(token);
+  const STEPS = ['pending', 'confirmed', 'payment', 'shipping', 'delivered'];
+  const STEP_LABELS = ['o.step.received', 'o.step.confirmed', 'o.step.payment', 'o.step.shipping', 'o.step.delivered'];
+  const STEP_ICONS = ['receipt_long', 'task_alt', 'payments', 'local_shipping', 'flag'];
+  let lastAt = '';
+  let order = null;
+  const shown = new Set();
+
+  $('print-link').href = `/commande/${token}/recapitulatif`;
+  $('copy-link').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.origin + '/commande/' + token); TM.toast(t('o.copied')); } catch (e) { prompt(t('o.saveLink'), location.origin + '/commande/' + token); }
+  };
+
+  /* ------------------------------ Rendu commande ------------------------------ */
+  function statusBadge(s) {
+    const cls = s === 'cancelled' ? 'bg-error text-on-error' : s === 'delivered' ? 'bg-success text-on-success' : s === 'pending' ? 'bg-warning text-on-warning' : 'bg-primary text-on-primary';
+    return `<span class="badge ${cls} py-2 px-4"><span class="w-2 h-2 rounded-full bg-current ${s === 'delivered' || s === 'cancelled' ? '' : 'animate-pulse'}"></span>${esc(t('o.status.' + s))}</span>`;
+  }
+
+  function lineLabel(l) {
+    if (l.kind === 'deposit') return t('sch.deposit', { pct: l.pct });
+    if (l.kind === 'balance') return t('sch.balance');
+    if (l.kind === 'installment') return t('sch.installment', { n: l.n, total: l.of });
+    return t('sch.onDelivery');
+  }
+  function lineWhen(l) { return l.due === 'order' ? t('sch.atOrder') : l.due === 'delivery' ? t('sch.atDelivery') : t('sch.month', { n: l.month }); }
+
+  function renderOrder(o) {
+    order = o;
+    $('o-number').textContent = o.number;
+    $('o-date').textContent = t('o.placed', { date: TM.date(o.createdAt) });
+    $('o-status').innerHTML = statusBadge(o.status);
+    const idx = o.status === 'cancelled' ? -1 : STEPS.indexOf(o.status);
+    $('timeline').innerHTML = STEPS.map((s, i) => {
+      const done = i <= idx;
+      return `<li class="flex flex-col gap-2">
+        <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full ${o.status === 'cancelled' ? 'bg-error' : 'bg-rouge-vif'} transition-all duration-[1200ms] ease-out" style="width:${done ? 100 : 0}%;transition-delay:${i * 150}ms"></div></div>
+        <span class="hidden sm:flex items-center gap-1.5 text-label-sm ${done ? 'text-on-surface' : 'text-on-surface-variant'}"><span class="material-symbols-outlined text-title-md ${done ? 'text-rouge-vif' : ''}" aria-hidden="true">${STEP_ICONS[i]}</span>${esc(t(STEP_LABELS[i]))}</span>
+      </li>`;
+    }).join('');
+
+    const v = o.vehicle;
+    $('o-vehicle-link').href = '/vehicules/' + encodeURIComponent(v.slug);
+    $('o-vehicle-img').innerHTML = v.cover ? `<img src="${esc(v.cover)}" alt="" class="w-full h-full object-cover">` : TM.placeholder();
+    $('o-vehicle-name').textContent = `${v.brand} ${v.model}`;
+    $('o-vehicle-meta').textContent = [v.year, TM.cond(v.condition), TM.km(v.mileage)].join(' • ');
+    $('o-total').textContent = price(o.total);
+    $('o-paid').textContent = price(o.paid);
+    $('o-remaining').textContent = price(o.remaining);
+    requestAnimationFrame(() => { $('o-progress').style.width = (o.total ? Math.round((o.paid / o.total) * 100) : 0) + '%'; });
+    $('o-paymode').textContent = t('paymode.' + o.payment.mode);
+    $('o-schedule').innerHTML = o.payment.lines.map((l) => `
+      <li class="flex items-center justify-between gap-3 px-3 py-2 rounded-md ${l.paid ? 'bg-success/10 border border-success/30' : 'bg-surface-container-high'}">
+        <span class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md ${l.paid ? 'text-success icon-fill' : 'text-on-surface-variant'}" aria-hidden="true">${l.paid ? 'check_circle' : 'radio_button_unchecked'}</span>
+          <span class="flex flex-col"><span class="text-label-lg text-on-surface">${esc(lineLabel(l))}</span><span class="text-label-sm text-on-surface-variant">${esc(l.paid ? t('o.paid') : lineWhen(l))}</span></span>
+        </span>
+        <span class="font-mono text-title-md tabular-nums ${l.paid ? 'text-success' : 'text-on-surface'}">${price(l.amount)}</span>
+      </li>`).join('');
+
+    const c = o.customer;
+    $('o-client').innerHTML = [c.name, c.email, c.phone, [c.address, c.zip, c.city, c.country].filter(Boolean).join(', ')].map(esc).join('<br>');
+    const d = o.delivery;
+    $('o-delivery').innerHTML = d.mode === 'pickup' ? esc(t('delivery.pickup')) : esc(t('delivery.home')) + '<br>' + esc([d.address, d.zip, d.city, d.country].filter(Boolean).join(', '));
+  }
+
+  /* -------------------------------- Messages -------------------------------- */
+  const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko');
+  function attachmentsHTML(list, mine) {
+    if (!list || !list.length) return '';
+    return `<div class="grid ${list.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5 mt-1.5">${list.map((a) => {
+      if (a.type === 'image') return `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="block rounded-md overflow-hidden bg-ink/20"><img src="${esc(a.url)}" alt="${esc(a.name)}" loading="lazy" class="w-full max-h-64 object-cover hover:scale-105 transition-transform duration-slow"></a>`;
+      if (a.type === 'video') return `<video src="${esc(a.url)}" controls playsinline preload="metadata" class="w-full max-h-72 rounded-md bg-ink"></video>`;
+      return `<a href="${esc(a.url)}" download="${esc(a.name)}" class="flex items-center gap-2 p-2 rounded-md ${mine ? 'bg-snow/15' : 'bg-surface-container-highest'} hover:opacity-90">
+        <span class="material-symbols-outlined" aria-hidden="true">description</span><span class="min-w-0"><span class="block text-label-lg truncate">${esc(a.name)}</span><span class="block text-label-sm opacity-70">${a.size ? fmtSize(a.size) : ''} · ${esc(t('o.chat.download'))}</span></span></a>`;
+    }).join('')}</div>`;
+  }
+
+  function messageHTML(m) {
+    if (m.from === 'system') {
+      let text = m.key ? t(m.key, m.vars || {}) : m.text;
+      if (m.key === 'sys.status' && m.vars) text = t('sys.status', { status: t(m.vars.status) });
+      if (m.vars && m.vars.amount !== undefined) text = t(m.key, { amount: price(m.vars.amount) });
+      return `<div class="self-center max-w-[90%] text-center animate-pop"><span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-rouge-vif" aria-hidden="true">info</span>${esc(text)}</span><p class="text-[11px] text-on-surface-variant/70 mt-1">${esc(TM.date(m.createdAt, true))}</p></div>`;
+    }
+    const mine = m.from === 'client';
+    return `<div class="flex items-end gap-2 ${mine ? 'self-end flex-row-reverse' : 'self-start'} max-w-[88%] sm:max-w-[78%] ${mine ? 'animate-slide-in-right' : 'animate-fade-up'}">
+      ${mine ? '' : '<img src="/assets/logo-square.jpg" alt="" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0">'}
+      <div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+        <div class="px-3.5 py-2.5 rounded-2xl ${mine ? 'bg-primary text-snow rounded-br-sm' : 'bg-surface-container-high text-on-surface border border-outline-variant rounded-bl-sm'}">
+          ${m.text ? `<p class="text-body-md whitespace-pre-line break-words">${esc(m.text)}</p>` : ''}
+          ${attachmentsHTML(m.attachments, mine)}
+        </div>
+        <span class="text-[11px] text-on-surface-variant/80 mt-1 px-1">${esc(mine ? t('o.chat.you') : t('o.chat.seller'))} · ${esc(TM.time(m.createdAt))}</span>
+      </div>
+    </div>`;
+  }
+
+  function appendMessages(list) {
+    const box = $('messages');
+    const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+    let added = false;
+    for (const m of list) {
+      if (shown.has(m.id)) continue;
+      shown.add(m.id); added = true;
+      box.insertAdjacentHTML('beforeend', messageHTML(m));
+      if (m.createdAt > lastAt) lastAt = m.createdAt;
+    }
+    if (added && (nearBottom || list.length > 3)) box.scrollTo({ top: box.scrollHeight, behavior: TM.reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  // Rester en bas de la discussion pendant le chargement des images
+  let stick = true;
+  const msgBox = $('messages');
+  msgBox.addEventListener('scroll', () => { stick = msgBox.scrollHeight - msgBox.scrollTop - msgBox.clientHeight < 120; }, { passive: true });
+  msgBox.addEventListener('load', () => { if (stick) msgBox.scrollTop = msgBox.scrollHeight; }, true);
+  msgBox.addEventListener('loadedmetadata', () => { if (stick) msgBox.scrollTop = msgBox.scrollHeight; }, true);
+
+  async function poll(initial) {
+    try {
+      const data = await TM.api(`/api/orders/${token}` + (lastAt && !initial ? '?since=' + encodeURIComponent(lastAt) : ''));
+      renderOrder(data.order);
+      if (initial) {
+        if (data.paymentInstructions) { $('pay-instructions-text').textContent = data.paymentInstructions; $('pay-instructions').classList.remove('hidden'); }
+      }
+      appendMessages(data.messages);
+    } catch (e) {
+      if (initial) { document.querySelector('main').innerHTML = `<div class="card p-gutter-xl text-center">${esc(t('o.notFound'))}</div>`; }
+    }
+  }
+
+  /* ------------------------------- Composeur -------------------------------- */
+  const text = $('text'); const filesInput = $('files');
+  let files = [];
+  const renderFiles = () => {
+    $('files-preview').innerHTML = files.map((f, i) => `
+      <span class="badge-neutral gap-1.5 animate-pop"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">${f.type.startsWith('image') ? 'image' : f.type.startsWith('video') ? 'movie' : 'description'}</span>
+      <span class="max-w-[160px] truncate">${esc(f.name)}</span><button type="button" data-rm="${i}" aria-label="${esc(t('a11y.close'))}"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span></button></span>`).join('');
+  };
+  filesInput.addEventListener('change', () => {
+    for (const f of filesInput.files) {
+      if (f.size > 25 * 1024 * 1024) { TM.toast(t('o.chat.tooBig'), false); continue; }
+      if (files.length < 5) files.push(f);
+    }
+    filesInput.value = ''; renderFiles();
+  });
+  $('files-preview').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { files.splice(Number(b.dataset.rm), 1); renderFiles(); } });
+  text.addEventListener('input', () => { text.style.height = 'auto'; text.style.height = Math.min(160, text.scrollHeight) + 'px'; });
+  text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('composer').requestSubmit(); } });
+
+  $('composer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!text.value.trim() && !files.length) return;
+    const fd = new FormData();
+    fd.append('text', text.value);
+    files.forEach((f) => fd.append('files', f));
+    const btn = $('send'); btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin" aria-hidden="true">progress_activity</span>';
+    try {
+      const m = await TM.api(`/api/orders/${token}/messages`, { method: 'POST', body: fd });
+      appendMessages([m]);
+      text.value = ''; text.style.height = ''; files = []; renderFiles();
+      $('messages').scrollTo({ top: $('messages').scrollHeight, behavior: 'smooth' });
+    } catch (err) { TM.toast(err.message, false); }
+    finally { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">send</span>'; }
+  });
+
+  /* ------------------------------- Bienvenue -------------------------------- */
+  await poll(true);
+  if (new URLSearchParams(location.search).get('nouvelle') && order) {
+    $('welcome').classList.replace('hidden', 'flex');
+    $('welcome-title').textContent = `${t('o.number')} ${order.number} ✓`;
+    history.replaceState(null, '', location.pathname);
+    if (!TM.reduceMotion) {
+      const colors = ['#E50914', '#C0C0C0', '#ffffff', '#16A34A'];
+      $('confetti').innerHTML = Array.from({ length: 40 }, (_, i) => {
+        const left = Math.random() * 100; const delay = Math.random() * 400; const c = colors[i % colors.length];
+        return `<span style="position:absolute;top:-10px;left:${left}%;width:8px;height:14px;background:${c};border-radius:2px;opacity:.9;animation:confetti-fall ${1.6 + Math.random()}s ${delay}ms cubic-bezier(.2,.6,.4,1) forwards;transform:rotate(${Math.random() * 360}deg)"></span>`;
+      }).join('');
+      const style = document.createElement('style');
+      style.textContent = '@keyframes confetti-fall{to{transform:translateY(260px) rotate(720deg);opacity:0}}';
+      document.head.appendChild(style);
+    }
+  }
+  setInterval(() => { if (document.visibilityState === 'visible') poll(false); }, 4000);
+})();
+</script>
+</body>
+</html>
